@@ -1,0 +1,19 @@
+{
+  "name": "lang_perovskite_si_shj_68MeV_pilot",
+  "materials_file": "config/materials/materials.json",
+  "device_file": "config/devices/devices.json",
+  "device_id": "perovskite_si_shj",
+  "particle": {"name": "proton", "energy_MeV": 68.0, "direction": [0, 0, 1]},
+  "events": 100,
+  "physics_list": "QGSP_BIC_AllHP",
+  "production_cut_nm": 1.0,
+  "max_step_nm": 1000.0,
+  "depth_bins": 100,
+  "displacement_mode": false,
+  "metadata": {
+    "reference": "Lang et al., DOI 10.1016/j.joule.2020.03.006",
+    "purpose": "пилот распределения повреждающей энергии между перовскитом и Si-SHJ; не является PCE-калибровкой",
+    "experimental_point": "68±1 MeV, 2e12 p/cm2, perovskite/Si-SHJ ~1% initial PCE",
+    "geometry_caveat": "слои с assumed/range_nm требуют sensitivity study"
+  }
+}

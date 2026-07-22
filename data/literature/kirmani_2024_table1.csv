@@ -1,0 +1,7 @@
+material,device_id,particle,energy_MeV,fluence_cm-2,ddd_MeV_g,metric,remaining_factor,remaining_factor_sigma,source_doi,source_figure,notes
+TRIPLE_CATION,NIP,proton,0.06,1e13,,PCE,0.74,0.15,10.1038/s41467-024-44876-1,Table 1,NIP single-dose control
+TRIPLE_CATION,NIP,proton,0.06,9e12,,PCE,0.83,0.09,10.1038/s41467-024-44876-1,Table 1,dual dose with 1.0 MeV 3.8e13 cm-2; IEL factor 3.6
+TRIPLE_CATION,NIP,proton,0.06,5e12,,PCE,0.75,0.08,10.1038/s41467-024-44876-1,Table 1,dual dose with 1.0 MeV 1.9e14 cm-2; IEL factor 14.3
+TRIPLE_CATION,NIP,proton,0.35,1.1e14,,PCE,0.67,0.08,10.1038/s41467-024-44876-1,Table 1,IEL factor 16.0
+TRIPLE_CATION,NIP,proton,0.06,1e12,,PCE,0.67,0.05,10.1038/s41467-024-44876-1,Table 1,dual dose with 1.0 MeV 3.4e14 cm-2; IEL factor 24.9
+TRIPLE_CATION,NIP,proton,1.0,3.8e14,,PCE,0.66,0.02,10.1038/s41467-024-44876-1,Table 1,1.0 MeV single dose; IEL factor 27.5

@@ -1,0 +1,59 @@
+{
+  "devices": {
+    "material_screening": {
+      "description": "homogeneous 500 nm absorber slab for composition screening; no coverglass",
+      "layers": [
+        {"name": "absorber", "material": "TRIPLE_CATION", "thickness_nm": 500}
+      ]
+    },
+    "material_screening_coverglass": {
+      "description": "500 nm absorber slab behind 150 um coverglass",
+      "layers": [
+        {"name": "coverglass", "material": "SiO2_NIST", "thickness_nm": 150000},
+        {"name": "absorber", "material": "TRIPLE_CATION", "thickness_nm": 500}
+      ]
+    },
+    "triple_cation_kirmani": {
+      "description": "Kirmani et al. 2024 nominal SRIM stack, incidence Au side",
+      "layers": [
+        {"name": "Au", "material": "Au", "thickness_nm": 100},
+        {"name": "Spiro-OMeTAD", "material": "Spiro_OMeTAD", "thickness_nm": 200},
+        {"name": "perovskite", "material": "TRIPLE_CATION", "thickness_nm": 500},
+        {"name": "SnO2", "material": "SnO2", "thickness_nm": 50},
+        {"name": "ITO", "material": "ITO", "thickness_nm": 150},
+        {"name": "glass", "material": "Glass_Kirmani", "thickness_nm": 70}
+      ]
+    },
+    "antimony_superstrate": {
+      "description": "Adhikari et al. antimony chalcogenide superstrate stack; listed in proton-incidence order from film side",
+      "layers": [
+        {"name": "Au", "material": "Au", "thickness_nm": 80},
+        {"name": "Spiro-OMeTAD", "material": "Spiro_OMeTAD", "thickness_nm": 200},
+        {"name": "absorber", "material": "Sb2S3", "thickness_nm": 500},
+        {"name": "CdS", "material": "CdS", "thickness_nm": 50},
+        {"name": "FTO", "material": "FTO", "thickness_nm": 500},
+        {"name": "glass", "material": "Glass_Kirmani", "thickness_nm": 100000}
+      ]
+    },
+    "perovskite_si_shj": {
+      "description": "Lang et al. 2020 perovskite/SHJ tandem in published layer order; assumed thin-layer thicknesses are explicitly tagged in metadata",
+      "layers": [
+        {"name": "quartz_cover", "material": "Quartz_Tandem", "thickness_nm": 1000000, "assumed": true, "range_nm": [500000, 1000000]},
+        {"name": "LiF", "material": "LiF", "thickness_nm": 1, "assumed": true, "range_nm": [1, 10]},
+        {"name": "IZO", "material": "ITO", "thickness_nm": 100, "assumed": true, "range_nm": [50, 200]},
+        {"name": "SnO2", "material": "SnO2", "thickness_nm": 20, "assumed": true, "range_nm": [10, 50]},
+        {"name": "C60", "material": "C60", "thickness_nm": 20, "assumed": true, "range_nm": [10, 40]},
+        {"name": "perovskite", "material": "TRIPLE_CATION", "thickness_nm": 500, "assumed": true, "range_nm": [400, 700]},
+        {"name": "PTAA", "material": "PTAA", "thickness_nm": 20, "assumed": true, "range_nm": [5, 50]},
+        {"name": "ITO", "material": "ITO", "thickness_nm": 100, "assumed": true, "range_nm": [50, 200]},
+        {"name": "nc-SiOx", "material": "SiO2_NIST", "thickness_nm": 10, "assumed": true, "range_nm": [5, 30]},
+        {"name": "i-a-Si-H-front", "material": "Si", "thickness_nm": 10, "assumed": true, "range_nm": [5, 20]},
+        {"name": "silicon_SHJ", "material": "Si", "thickness_nm": 260000},
+        {"name": "i-a-Si-H-rear", "material": "Si", "thickness_nm": 10, "assumed": true, "range_nm": [5, 20]},
+        {"name": "p-a-Si-H", "material": "Si", "thickness_nm": 10, "assumed": true, "range_nm": [5, 20]},
+        {"name": "AlZnO", "material": "ZnO", "thickness_nm": 100, "assumed": true, "range_nm": [50, 200]},
+        {"name": "Ag", "material": "Ag", "thickness_nm": 100, "assumed": true, "range_nm": [50, 200]}
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "smoke_test",
+  "materials_file": "config/materials/materials.json",
+  "device_file": "config/devices/devices.json",
+  "device_id": "material_screening_coverglass",
+  "particle": {"name": "proton", "energy_MeV": 1.0, "direction": [0, 0, 1]},
+  "events": 1000,
+  "physics_list": "QGSP_BIC_AllHP",
+  "production_cut_nm": 10.0,
+  "max_step_nm": 10.0,
+  "depth_bins": 100,
+  "displacement_mode": false,
+  "metadata": {"purpose": "fast installation and transport smoke test"}
+}

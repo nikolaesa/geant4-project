@@ -1,0 +1,17 @@
+{
+  "name": "keypoint_convergence",
+  "steps_nm": [10.0, 2.0, 1.0, 0.5],
+  "cuts_nm": [10.0, 2.0, 1.0, 0.5],
+  "seeds": [101, 202, 303, 404, 505],
+  "events_initial": 100000,
+  "events_maximum": 10000000,
+  "acceptance": {"integrals_relative": 0.02, "profiles_relative": 0.05, "tid_relative_error": 0.02, "niel_relative_error": 0.10},
+  "points": [
+    {"device": "triple_cation_kirmani", "particle": "proton", "energy_MeV": 0.06},
+    {"device": "triple_cation_kirmani", "particle": "proton", "energy_MeV": 1.0},
+    {"device": "antimony_superstrate", "particle": "proton", "energy_MeV": 0.1},
+    {"device": "antimony_superstrate", "particle": "proton", "energy_MeV": 0.3},
+    {"device": "perovskite_si_shj", "particle": "proton", "energy_MeV": 68.0},
+    {"device": "material_screening", "particle": "electron", "energy_MeV": 1.0}
+  ]
+}

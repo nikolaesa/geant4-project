@@ -1,0 +1,33 @@
+{
+  "kirmani_2024": {
+    "doi": "10.1038/s41467-024-44876-1",
+    "url": "https://www.nature.com/articles/s41467-024-44876-1",
+    "status": "частично введено; source data требуется для профилей",
+    "geometry": "Au 100 нм / spiro-OMeTAD 200 нм / triple-cation 500 нм / SnO2 50 нм / ITO 150 нм / glass 70 нм",
+    "incidence": "со стороны Au",
+    "reference_ratio": 37.7,
+    "acceptance": "суммарный NIEL полного стека, а не только поглотителя"
+  },
+  "adhikari_2026": {
+    "doi": "10.1002/solr.202500699",
+    "url": "https://doi.org/10.1002/solr.202500699",
+    "status": "требуется ввод Supporting Tables S1-S5 и оцифровка S3-S9",
+    "geometry": "glass/FTO/CdS 50 нм/absorber/Spiro-OMeTAD/Au 80 нм",
+    "incidence": "со стороны плёнки (Au)",
+    "conditions": "100 и 300 кэВ; 1e11, 1e12, 1e13, 1e14 p/cm2",
+    "mixed_composition": "не раскрыта; использовать только чувствительность x=0..1"
+  },
+  "lang_2020": {
+    "doi": "10.1016/j.joule.2020.03.006",
+    "url": "https://www.repository.cam.ac.uk/items/3494a081-09c8-4bab-b1ca-9b8dc96151b2",
+    "status": "внесена контрольная точка 2e12 p/cm2 → около 1% PCE; для кривой нужны оцифрованные точки Figure 1E/S3",
+    "geometry": "LiF/IZO/SnO2/C60/perovskite/PTAA/ITO/(n+)nc-SiOx/(i)a-Si:H/(n)c-Si/(i)a-Si:H/(p)a-Si:H/Al:ZnO/Ag",
+    "conditions": "68±1 МэВ; 0, 1.7e11, 2e11, 5e11, 1e12, 2e12 p/cm2",
+    "result": "деградация perovskite/SHJ определяется Si-субъячейкой"
+  },
+  "electron_benchmarks": {
+    "miyazawa_2018": "10.1016/j.isci.2018.03.020",
+    "huang_2017": "10.1109/PVSC.2017.8366410",
+    "status": "требуется занести PCE/JV точки с ошибками; перенос на другие архитектуры запрещён"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "kirmani_triple_cation_60keV_compare",
+  "materials_file": "config/materials/materials.json",
+  "device_file": "config/devices/devices.json",
+  "device_id": "triple_cation_kirmani",
+  "particle": {"name": "proton", "energy_MeV": 0.06, "direction": [0, 0, 1]},
+  "events": 100000,
+  "physics_list": "QGSP_BIC_AllHP",
+  "production_cut_nm": 1.0,
+  "max_step_nm": 1.0,
+  "depth_bins": 100,
+  "displacement_mode": false,
+  "metadata": {"reference": "Kirmani et al., DOI 10.1038/s41467-024-44876-1", "comparison": "published 60 keV proton benchmark; full-stack NIEL", "acceptance": "compare cumulative full-stack NIEL with SRIM factor 37.7"}
+}

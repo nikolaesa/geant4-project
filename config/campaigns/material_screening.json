@@ -1,0 +1,17 @@
+{
+  "name": "van_allen_material_screening",
+  "runs": [
+    {"material": "MAPbI3", "device_id": "material_screening", "particle": "proton", "energies_MeV": [0.05, 0.06, 0.1, 0.15, 0.3, 1.0, 10.0, 20.0, 68.0, 100.0]},
+    {"material": "TRIPLE_CATION", "device_id": "material_screening", "particle": "proton", "energies_MeV": [0.05, 0.06, 0.1, 0.15, 0.3, 1.0, 10.0, 20.0, 68.0, 100.0]},
+    {"material": "CsPbI3", "device_id": "material_screening", "particle": "proton", "energies_MeV": [0.05, 0.06, 0.1, 0.15, 0.3, 1.0, 10.0, 20.0, 68.0, 100.0]},
+    {"material": "Sb2S3", "device_id": "material_screening", "particle": "proton", "energies_MeV": [0.05, 0.06, 0.1, 0.15, 0.3, 1.0, 10.0, 20.0, 68.0, 100.0]},
+    {"material": "Sb2SSe_MID", "device_id": "material_screening", "particle": "proton", "energies_MeV": [0.05, 0.06, 0.1, 0.15, 0.3, 1.0, 10.0, 20.0, 68.0, 100.0]},
+    {"material": "Sb2Se3", "device_id": "material_screening", "particle": "proton", "energies_MeV": [0.05, 0.06, 0.1, 0.15, 0.3, 1.0, 10.0, 20.0, 68.0, 100.0]},
+    {"material": "MAPbI3", "device_id": "material_screening", "particle": "electron", "energies_MeV": [0.04, 0.1, 0.3, 0.5, 1.0, 3.0, 5.0, 10.0]},
+    {"material": "TRIPLE_CATION", "device_id": "material_screening", "particle": "electron", "energies_MeV": [0.04, 0.1, 0.3, 0.5, 1.0, 3.0, 5.0, 10.0]},
+    {"material": "CsPbI3", "device_id": "material_screening", "particle": "electron", "energies_MeV": [0.04, 0.1, 0.3, 0.5, 1.0, 3.0, 5.0, 10.0]},
+    {"material": "Sb2S3", "device_id": "material_screening", "particle": "electron", "energies_MeV": [0.04, 0.1, 0.3, 0.5, 1.0, 3.0, 5.0, 10.0]},
+    {"material": "Sb2SSe_MID", "device_id": "material_screening", "particle": "electron", "energies_MeV": [0.04, 0.1, 0.3, 0.5, 1.0, 3.0, 5.0, 10.0]},
+    {"material": "Sb2Se3", "device_id": "material_screening", "particle": "electron", "energies_MeV": [0.04, 0.1, 0.3, 0.5, 1.0, 3.0, 5.0, 10.0]}
+  ]
+}

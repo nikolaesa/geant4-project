@@ -1,0 +1,12 @@
+{
+  "name": "nist_range_proton_Si_50keV_emz_0p5nm",
+  "materials_file": "config/materials/materials.json",
+  "layers": [{"name": "control", "material": "Si", "thickness_nm": 1000.0}],
+  "particle": {"name": "proton", "energy_MeV": 0.05, "direction": [0, 0, 1]},
+  "events": 100,
+  "physics_list": "Shielding_EMZ",
+  "production_cut_nm": 0.5,
+  "max_step_nm": 0.5,
+  "depth_bins": 100,
+  "metadata": {"validation": "NIST control physics-list pilot", "reference_projected_range_cm": 4.540772532188839e-05}
+}

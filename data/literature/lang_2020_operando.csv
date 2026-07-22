@@ -1,0 +1,2 @@
+device_id,particle,energy_MeV,fluence_cm-2,metric,remaining_factor,uncertainty,source_doi,source_location,extraction_method,usable_for_ddd_fit,notes_ru
+perovskite_Si_SHJ,proton,68,2e12,PCE,0.01,,10.1016/j.joule.2020.03.006,Article abstract/Figure 1E,число прямо указано авторами как «1% initial efficiency»,false,Одна точка подтверждает слабое звено Si-SHJ; её недостаточно для DDD→PCE калибровки.

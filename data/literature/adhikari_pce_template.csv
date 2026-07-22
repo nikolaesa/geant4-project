@@ -1,0 +1,5 @@
+device,material,particle,energy_MeV,fluence_cm-2,pce_before_percent,pce_after_percent,pce_remaining_factor,pce_sigma,n_samples,source_doi,source_location,digitization_method,notes
+Sb2S3_100keV,Sb2S3,proton,0.1,1e11,,,,,,10.1002/solr.202500699,Supporting Table S1,manual entry required,Введите среднее и SD из таблицы
+Sb2S3_300keV,Sb2S3,proton,0.3,1e11,,,,,,10.1002/solr.202500699,Supporting Table S2,manual entry required,Введите среднее и SD из таблицы
+Sb2SSe_100keV,Sb2(S,Se)3,proton,0.1,1e11,,,,,,10.1002/solr.202500699,Supporting Table S3,manual entry required,Точная S/Se стехиометрия не раскрыта
+Sb2SSe_300keV,Sb2(S,Se)3,proton,0.3,1e11,,,,,,10.1002/solr.202500699,Supporting Table S4,manual entry required,Точная S/Se стехиометрия не раскрыта

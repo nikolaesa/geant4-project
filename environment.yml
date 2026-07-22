@@ -1,0 +1,19 @@
+name: perovskite-space-radiation
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - geant4=11.4.2
+  - cmake=4.4
+  - ninja
+  - compilers
+  - nlohmann_json
+  - numpy
+  - scipy
+  - pandas
+  - pyarrow
+  - plotly
+  - jinja2
+  - jsonschema
+  - pytest
+  - pyyaml

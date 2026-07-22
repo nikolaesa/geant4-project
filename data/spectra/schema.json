@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AE9/AP9 exported differential spectrum",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["particle", "energy_MeV", "flux_omni_cm-2_s-1_MeV-1", "percentile"],
+    "properties": {
+      "particle": {"enum": ["proton", "electron"]},
+      "energy_MeV": {"type": "number", "exclusiveMinimum": 0},
+      "flux_omni_cm-2_s-1_MeV-1": {"type": "number", "minimum": 0},
+      "percentile": {"enum": ["mean", "p95"]}
+    },
+    "additionalProperties": true
+  }
+}

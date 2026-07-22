@@ -1,0 +1,13 @@
+{
+  "name": "material_screening_triple_cation",
+  "materials_file": "config/materials/materials.json",
+  "device_file": "config/devices/devices.json",
+  "device_id": "material_screening",
+  "particle": {"name": "proton", "energy_MeV": 1.0, "direction": [0, 0, 1]},
+  "events": 100000,
+  "physics_list": "QGSP_BIC_AllHP",
+  "production_cut_nm": 1.0,
+  "max_step_nm": 1.0,
+  "depth_bins": 100,
+  "displacement_mode": false
+}

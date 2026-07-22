@@ -1,0 +1,3 @@
+energy_MeV,fluence_cm-2,pce_remaining_factor,pce_sigma,source_doi,source_table,condition
+0.06,1e13,0.74,0.15,10.1038/s41467-024-44876-1,Table 1,NIP single-dose control
+1.0,3.8e14,0.66,0.02,10.1038/s41467-024-44876-1,Table 1,1.0 MeV single-dose condition
