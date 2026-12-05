@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Результаты серии · Geant4</title>
+  <style>
+    :root{color-scheme:light;--ink:#172b43;--muted:#52657a;--line:#d6e0eb;--blue:#1769ad;--bg:#f4f7fb}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+    a{color:#075fa7}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #f1b84d;outline-offset:3px}
+    .hero{background:radial-gradient(circle at 83% 5%,#2267a7,#0b213a 65%);color:#fff;padding:30px 24px 32px}
+    .hero-inner,main{max-width:1200px;margin:auto}.hero a{color:#bee5ff}.crumb{display:flex;gap:18px;flex-wrap:wrap}
+    .eyebrow{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:#91d2ff;font-weight:750;margin:26px 0 3px}
+    h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:.2em 0}.lead{max-width:760px;color:#d4e7f5;margin:12px 0 0}
+    main{padding:22px 24px 54px}.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-38px;position:relative}
+    .fact,.card{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 5px 18px #142e4b0a}
+    .fact{padding:15px 17px}.fact span{display:block;color:var(--muted);font-size:.9rem}.fact strong{display:block;font-size:1.18rem}
+    .card{padding:24px;margin-top:18px}.header{display:flex;justify-content:space-between;gap:20px;align-items:end;flex-wrap:wrap}
+    h2{margin:.1em 0 .4em;font-size:1.45rem}h3{margin:0 0 8px}.muted{color:var(--muted)}p{margin:.55em 0 1em}
+    .tag{display:inline-flex;background:#e4f4ec;color:#126640;border-radius:999px;padding:4px 10px;font-weight:700;font-size:.85rem}
+    select{font:inherit;border:1px solid #aebfd1;border-radius:8px;padding:10px 12px;background:#fff;color:var(--ink);min-width:245px}
+    .chart{display:grid;gap:14px;margin-top:20px}.barrow{display:grid;grid-template-columns:130px minmax(80px,1fr) 155px;gap:12px;align-items:center}
+    .track{height:15px;border-radius:9px;background:#e8eff5;overflow:hidden}.bar{height:100%;border-radius:9px;background:linear-gradient(90deg,#2678b9,#65acdc)}
+    .bar.incomplete{background:#a6b4c2}.barvalue{font-variant-numeric:tabular-nums;font-size:.9rem}
+    .tablewrap{overflow-x:auto;margin-top:18px}table{width:100%;border-collapse:collapse;min-width:760px;font-size:.92rem}
+    td,th{text-align:left;padding:11px 9px;border-bottom:1px solid #e2eaf1;vertical-align:top}th{color:#435970;background:#f5f8fb}
+    td.num{font-variant-numeric:tabular-nums;white-space:nowrap}.notice{background:#fff7da;border-left:4px solid #cf9713;padding:15px 17px;border-radius:0 8px 8px 0}
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.links{display:flex;flex-wrap:wrap;gap:12px 22px}
+    .error{color:#9a2828}.empty{padding:20px}.raw-note{font-size:.9rem;color:var(--muted)}
+    @media(max-width:820px){.facts{grid-template-columns:repeat(2,1fr)}.info-grid{grid-template-columns:1fr}}
+    @media(max-width:520px){main{padding:16px}.card{padding:18px}.facts{grid-template-columns:1fr 1fr;gap:8px}.fact{padding:12px}.barrow{grid-template-columns:98px minmax(55px,1fr);gap:6px}.barvalue{grid-column:2}.hero{padding-inline:16px}}
+  </style>
+</head>
+<body>
+  <header class="hero"><div class="hero-inner">
+    <nav class="crumb" aria-label="Навигация"><a href="/">Расчёт</a><a href="/campaign-progress">Кампании</a><a href="/guide#fluence">Что такое флюенс</a><a href="/parameters">Параметры</a></nav>
+    <p class="eyebrow">Geant4 · результаты серии</p>
+    <h1>Сравнение перовскитов</h1>
+    <p class="lead">Сопоставление сохранённых расчётов при одинаковых условиях. Выберите показатель, чтобы увидеть среднее, интервалы и возможное место каждого состава.</p>
+  </div></header>
+  <main>
+    <div class="facts" id="facts" aria-live="polite"><div class="fact"><span>Состояние</span><strong>Загрузка…</strong></div></div>
+    <div id="content"><div class="card empty">Загружаем результаты кампании…</div></div>
+  </main>
+<script>
+'use strict';
+const defaultCampaign='belt-10seed-20261126-proton-1MeV';
+const parts=location.pathname.split('/').filter(Boolean);
+const campaignId=parts.length>1?parts[1]:defaultCampaign;
+const metricInfo={
+  dpa_central:{label:'DPA · первичные смещения',unit:'смещений/атом',intro:'Континуальная NRT-оценка первичных смещений из transport NIEL. Меньше означает меньшую оценку в принятой модели.',interval:'Для DPA диапазон включает межseed-интервал и сохранённый диапазон порогов Eᵈ. Это не общий 95%-й интервал физической модели.'},
+  niel_transport_MeV_per_primary:{label:'Transport NIEL · на частицу',unit:'МэВ/протон',intro:'Неионизирующая энергия, накопленная в слое на одну первичную частицу. Это не прямое измерение остаточного КПД.',interval:'Границы показывают 95%-й t-интервал среднего по независимым seed.'},
+  ddd_transport_MeV_g:{label:'Transport DDD · на массу',unit:'МэВ/г',intro:'Transport NIEL, пересчитанная на заданный флюенс и массу слоя. Она отвечает на другой вопрос, чем NIEL на частицу.',interval:'Границы показывают 95%-й t-интервал среднего по независимым seed.'},
+  tid_Gy:{label:'TID · ионизирующая доза',unit:'Гр',intro:'Ионизирующая энергия на единицу массы при заданном флюенсе. Меньшая доза сама по себе не гарантирует меньшую потерю КПД.',interval:'Границы показывают 95%-й t-интервал среднего по независимым seed.'}
+};
+const materialNames={MAPbI3:'MAPbI₃',FAPbI3:'FAPbI₃',CsPbI3:'CsPbI₃',CsPbI3_gamma:'γ-CsPbI₃',CsPbBr3:'CsPbBr₃',FASnI3:'FASnI₃',MAPbBr3:'MAPbBr₃',TRIPLE_CATION:'Triple-cation'};
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const finite=x=>x!==null&&x!==''&&Number.isFinite(Number(x));
+const fmt=x=>finite(x)?Number(x).toLocaleString('ru-RU',{maximumSignificantDigits:5}):'—';
+const sci=x=>{if(!finite(x))return '—';const n=Number(x);return n!==0&&(Math.abs(n)<.001||Math.abs(n)>=1e7)?n.toExponential(4).replace('.',',').replace('e',' × 10^'):fmt(n)};
+const rankText=row=>!row||!finite(row.rank_min)||!finite(row.rank_max)?'не включён':row.rank_min===row.rank_max?`${row.rank_min}`:`${row.rank_min}–${row.rank_max}`;
+let data=null;
+function renderMetric(metric){
+  const info=metricInfo[metric],rows=(data.rankings||[]).filter(r=>r.metric===metric);
+  const summaries=Object.fromEntries((data.aggregate||[]).map(row=>[row.material,row]));
+  const hasValue=row=>finite(row.value_mean)&&(metric!=='dpa_central'||summaries[row.material]?.dpa_complete===true);
+  const eligible=rows.filter(hasValue),canRank=eligible.length>=2&&eligible.every(row=>Number(summaries[row.material]?.seed_count||0)>=2);
+  const max=Math.max(0,...eligible.map(row=>Number(row.value_mean)));
+  const sorted=[...rows].sort((a,b)=>{const ai=hasValue(a),bi=hasValue(b);return ai!==bi?(ai?-1:1):Number(a.value_mean||0)-Number(b.value_mean||0)});
+  document.getElementById('metric-intro').textContent=info.intro;
+  document.getElementById('interval-explainer').textContent=canRank?info.interval:'Для сравнения и межseed-интервала нужны как минимум два сопоставимых материала и не менее двух seed для каждого; здесь место не присваивается.';
+  document.getElementById('chart').innerHTML=sorted.map(row=>{
+    const label=esc(materialNames[row.material]||row.material),valid=hasValue(row);
+    const width=valid&&max?Math.max(0,Math.min(100,Number(row.value_mean)/max*100)):0;
+    return `<div class="barrow"><strong>${label}</strong><div class="track" aria-hidden="true"><div class="bar${valid?'':' incomplete'}" style="width:${width}%"></div></div><span class="barvalue">${valid?esc(sci(row.value_mean)):'нет применимого значения'}</span></div>`;
+  }).join('');
+  document.getElementById('rows').innerHTML=sorted.map(row=>{
+    const valid=hasValue(row),label=esc(materialNames[row.material]||row.material);
+    const value=valid?esc(sci(row.value_mean)):'—';
+    const interval=valid&&canRank&&finite(row.effective_interval_low)&&finite(row.effective_interval_high)?`${esc(sci(row.effective_interval_low))} – ${esc(sci(row.effective_interval_high))}`:'—';
+    const status=!valid?(row.status_ru||'нет применимого значения'):canRank?(row.status_ru||''):'недостаточно сопоставимых повторов';
+    return `<tr><td><strong>${label}</strong></td><td class="num">${value}</td><td class="num">${interval}</td><td>${valid&&canRank?esc(rankText(row)):'не присвоено'}</td><td>${esc(status)}</td></tr>`;
+  }).join('');
+  document.getElementById('units').textContent=info.unit;
+  document.getElementById('unit-head').textContent=info.unit;
+}
+function render(d){
+  data=d;const c=d.campaign||{},p=d.progress||{},events=Number(c.events_per_seed||p.events_per_run||0),seeds=c.seeds||p.seeds||[],isElectron=c.particle==='electron';
+  const energies=[...new Set((d.aggregate||[]).map(row=>Number(row.energy_MeV)).filter(Number.isFinite))].sort((a,b)=>a-b).map(fmt).join(', ');
+  const counts=(d.aggregate||[]).map(row=>Number(row.seed_count)).filter(Number.isFinite),minSeeds=Math.min(...counts),maxSeeds=Math.max(...counts),seedText=counts.length?(minSeeds===maxSeeds?`${minSeeds} seed`:`${minSeeds}–${maxSeeds} seed`):'нет seed';
+  const subset=Number(d.planned_runs||0)>Number(p.total_runs||0),completion=`${fmt(p.completed_runs)} из ${fmt(p.total_runs)}${subset?' выбранных':''}`;
+  const cover=finite(c.coverglass_um)?(Number(c.coverglass_um)===0?'без стекла':`стекло ${fmt(c.coverglass_um)} мкм`):'стекло не указано';
+  const proton10=c.particle==='proton'&&energies==='10';
+  const allowed=Object.entries(metricInfo).filter(([key])=>(!isElectron&&!proton10)||key==='tid_Gy');
+  document.getElementById('facts').innerHTML=[['Завершено',completion],['Частица и энергия',`${c.particle==='proton'?'Протон':isElectron?'Электрон':esc(c.particle||'—')} · ${energies} МэВ`],['Статистика',`${fmt(events)} событий × ${seedText}`],['Поглотитель',`${fmt(c.absorber_thickness_nm)} нм · ${cover}`]].map(([a,b])=>`<div class="fact"><span>${a}</span><strong>${b}</strong></div>`).join('');
+  document.getElementById('content').innerHTML=`
+    ${proton10?'<section class="card notice"><b>Архив 10 МэВ.</b> Протонные transport NIEL и производные DDD/DPA не показываются как рейтинг до проверки физической модели. Нули не означают отсутствие повреждений. Ионизирующая доза остаётся доступной как отдельный показатель. <a href="/latest-results">Основное сравнение 0,1 и 1 МэВ</a>.</section>':''}
+    <section class="card"><div class="header"><div><span class="tag">${subset?'Выбранная часть завершена':'Серия завершена'}</span><h2>Физический отклик составов</h2><p class="muted">Флюенс: ${esc(sci(c['fluence_cm-2']))} частиц/см² · шаг и production cut: ${esc(fmt(c.max_step_nm))} / ${esc(fmt(c.production_cut_nm))} нм</p></div><label for="metric"><strong>Показатель</strong><br><select id="metric">${allowed.map(([key,value])=>`<option value="${key}">${esc(value.label)}</option>`).join('')}</select></label></div>
+    <p id="metric-intro"></p><div class="chart" id="chart" aria-label="Средние значения выбранного показателя"></div><p class="raw-note">Единицы: <span id="units"></span>. Длина полосы показывает только среднее; интервалы и возможные места — в таблице.</p>
+    <div class="tablewrap"><table><thead><tr><th>Материал</th><th>Среднее<br><small id="unit-head"></small></th><th>Диапазон</th><th>Возможное место</th><th>Как читать</th></tr></thead><tbody id="rows"></tbody></table></div><p class="raw-note" id="interval-explainer"></p></section>
+    <section class="card info-grid"><div><h3>Что показывают результаты</h3><p>Кампания задаёт последовательности случайных событий с seed ${seeds.map(esc).join(', ')}; фактическое число выполненных повторов указано выше. Среднее и разброс отражают эту серию, а не все возможные физические неопределённости.</p><p>Порядок материалов может меняться между NIEL, DDD, TID и DPA: это разные величины с разной нормировкой.</p></div><div><h3>Как читать ограничения</h3>${isElectron?'<p>Для электронов показана TID; DPA и DDD не ранжируются без отдельной модели электронных смещений.</p>':'<p>Для материалов без подтверждённых порогов смещения DPA недоступна и исключена из рейтинга.</p>'}<p>Результат относится к однородным поглотителям при указанных условиях, включая защитное стекло, и не является прогнозом КПД или конкретной миссии.</p>${c.diagnostic_niel===false?'<p>В этой серии G4NIELCalculator отключён: колонка diagnostic NIEL в CSV повторяет transport NIEL и не является независимым расчётом.</p>':''}</div></section>
+    ${d.energy_example?`<section class="card"><h2>Архивный пример: MAPbI₃ при 0,1 и 1 МэВ</h2><p>В старых запусках transport NIEL составляет ${esc(sci(d.energy_example.low_niel))} и ${esc(sci(d.energy_example.high_niel))} МэВ/протон соответственно; ионизирующая доза — ${esc(fmt(d.energy_example.low_tid_Gy/1000))} и ${esc(fmt(d.energy_example.high_tid_Gy/1000))} кГр. Здесь для 0,1 МэВ использован один повтор, для 1 МэВ — пять.</p><p>Позднее выполнена отдельная серия из десяти повторов для шести материалов при обеих энергиях. <a href="/latest-results">Открыть последнее сравнение</a>.</p></section>`:''}
+    <section class="card"><h2>Флюенс: сколько частиц прошло через площадь</h2><p>Флюенс — число падающих частиц на единицу площади, например 10¹² частиц/см². Число событий Geant4 — размер расчётной выборки. В этой модели флюенс масштабирует средний отклик одного события, а не запускает 10¹² моделирований.</p><div class="links"><a href="/guide#fluence">Разобрать на примере</a><a href="/parameters#fluence">Формула и единицы</a></div></section>
+    <section class="card"><h2>Данные и история</h2><p>Исходные отчёт и CSV сохранены как есть и могут содержать автоматическое место даже для одного материала или одного seed. Проверки этой страницы к ним автоматически не применяются.</p><div class="links"><a href="/campaigns/${encodeURIComponent(campaignId)}/report-ru.html">Исходный отчёт</a><a href="/campaigns/${encodeURIComponent(campaignId)}/aggregate.csv">Средние и интервалы CSV</a><a href="/campaigns/${encodeURIComponent(campaignId)}/replicates.csv">Все seed CSV</a><a href="/campaigns/${encodeURIComponent(campaignId)}/rankings.csv">Рейтинги CSV</a><a href="/campaign-progress">Прогресс других кампаний</a></div></section>`;
+  const select=document.getElementById('metric');select.addEventListener('change',()=>renderMetric(select.value));renderMetric(select.value);
+}
+fetch('/api/campaign-results/'+encodeURIComponent(campaignId)).then(async response=>{const d=await response.json();if(!response.ok)throw Error(d.error||'Результаты не найдены');return d}).then(d=>{
+  if(!d.available){document.getElementById('facts').innerHTML='';document.getElementById('content').innerHTML=`<section class="card"><h2>Результаты ещё не готовы</h2><p>${esc(d.message_ru)}</p><a href="/campaign-progress">Открыть прогресс кампании</a></section>`;return}
+  const energyRows=[...(d.aggregate||[]),...(d.rankings||[])],energies=new Set(energyRows.map(row=>Number(row.energy_MeV)));
+  if(!energyRows.length||energyRows.some(row=>!finite(row.energy_MeV))||energies.size!==1){document.getElementById('facts').innerHTML='';document.getElementById('content').innerHTML='<section class="card"><h2>Рейтинг для этой кампании не показан</h2><p>В итоговых данных указано несколько энергий или энергия отсутствует. Смешивать их в одной таблице нельзя; откройте исходный отчёт и рассматривайте каждую энергию отдельно.</p><a href="/campaigns/'+encodeURIComponent(campaignId)+'/report-ru.html">Открыть исходный отчёт</a> · <a href="/campaign-progress">К списку кампаний</a></section>';return}
+  render(d)
+}).catch(error=>{document.getElementById('facts').innerHTML='';document.getElementById('content').innerHTML=`<section class="card error"><h2>Не удалось открыть результаты</h2><p>${esc(error.message)}</p><a href="/campaign-progress">Открыть список кампаний</a></section>`});
+</script>
+</body></html>

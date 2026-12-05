@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "perovskite_proton_1mev_4x5",
+  "description_ru": "Четыре перовскита при энергии протонов 1 МэВ, пять независимых seed на состав.",
+  "materials": ["MAPbI3", "FAPbI3", "CsPbI3", "TRIPLE_CATION"],
+  "particle": "proton",
+  "energies_MeV": [1.0],
+  "seeds": [101, 202, 303, 404, 505],
+  "events_per_seed": 100000,
+  "fluence_cm-2": 1000000000000.0,
+  "absorber_thickness_nm": 500.0,
+  "coverglass_um": 0.0,
+  "physics_list": "QGSP_BIC_AllHP",
+  "production_cut_nm": 1.0,
+  "max_step_nm": 1.0,
+  "depth_bins": 100,
+  "diagnostic_niel": false,
+  "dpa_ranking_mode": "continuum_nrt_from_transport_niel",
+  "explicit_pka_diagnostic": true,
+  "scientific_scope_ru": "Рейтинг первичного физического радиационного отклика; не рейтинг остаточного КПД."
+}

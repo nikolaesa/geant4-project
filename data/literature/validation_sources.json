@@ -2,28 +2,47 @@
   "kirmani_2024": {
     "doi": "10.1038/s41467-024-44876-1",
     "url": "https://www.nature.com/articles/s41467-024-44876-1",
-    "status": "частично введено; source data требуется для профилей",
+    "status": "Официальный Source Data ZIP получен и импортирован в source-derived CSV Figure 1C/1D; выполнено secondary comparison формы 0,06 МэВ. Геометрия/определение NIEL ещё требуют полного acceptance benchmark.",
     "geometry": "Au 100 нм / spiro-OMeTAD 200 нм / triple-cation 500 нм / SnO2 50 нм / ITO 150 нм / glass 70 нм",
     "incidence": "со стороны Au",
     "reference_ratio": 37.7,
-    "acceptance": "суммарный NIEL полного стека, а не только поглотителя"
+    "acceptance": "суммарный NIEL полного стека, а не только поглотителя",
+    "local_data": ["data/literature/kirmani_2024_source_data.json", "data/literature/kirmani_2024_table1.csv", "data/literature/imported/kirmani_2024/kirmani_2024_figure1c_source.csv", "data/literature/imported/kirmani_2024/kirmani_2024_figure1d_source.csv"]
   },
-  "adhikari_2026": {
+  "adhikari_2025": {
     "doi": "10.1002/solr.202500699",
     "url": "https://doi.org/10.1002/solr.202500699",
-    "status": "требуется ввод Supporting Tables S1-S5 и оцифровка S3-S9",
+    "status": "массовые NIEL 0,315/0,134 МэВ·см²/г внесены из текста; Supporting Tables S1--S4 получены и транскрибированы с опубликованными PCE и разбросом; численные SRIM-профили S3/S4 по-прежнему недоступны (в SI только рисунки)",
     "geometry": "glass/FTO/CdS 50 нм/absorber/Spiro-OMeTAD/Au 80 нм",
     "incidence": "со стороны плёнки (Au)",
     "conditions": "100 и 300 кэВ; 1e11, 1e12, 1e13, 1e14 p/cm2",
-    "mixed_composition": "не раскрыта; использовать только чувствительность x=0..1"
+    "mixed_composition": "не раскрыта; использовать только чувствительность x=0..1",
+    "reference_separation": "NIEL-коэффициенты взяты из SR-NIEL-7; SRIM/TRIM использован авторами для range/collision depth profiles",
+    "local_data": ["data/literature/adhikari_2025_srniel.csv", "data/literature/adhikari_2025_pce_figure2_digitized.csv", "data/literature/adhikari_2025_supporting_tables_s1_s4.csv", "data/literature/adhikari_2025_srim_figures_evidence.json"]
+  },
+  "cai_2024_perovskite_sb2se3_4t": {
+    "doi": "10.26599/EMD.2024.9370027",
+    "url": "https://www.sciopen.com/article/10.26599/EMD.2024.9370027",
+    "status": "архитектура и электрический baseline из основной статьи и Supporting Information внесены; радиационных данных нет",
+    "geometry": "4T mechanically stacked FTO/SnO2/FA0.85MA0.15PbI3/Spiro/MoO3/IZO + FTO/SnO2/CdS/Sb2Se3/Spiro/Au",
+    "electrical_baseline": "при IZO 400 нм: top 17,88%, filtered bottom 2,70%, 4T total 20,58%",
+    "validation_scope": "проверяет конфигурацию и исходный PCE, но не NIEL/TID и не сохранение PCE после облучения",
+    "local_data": ["data/literature/cai_2024_4t_table_s1.csv"]
+  },
+  "wright_2023_bottom_cell_review": {
+    "doi": "10.1039/D3EE00952A",
+    "url": "https://pubs.rsc.org/en/content/articlelanding/2023/ee/d3ee00952a",
+    "status": "используется для обоснования выбора SHJ/TOPCon/PERC и границ архитектуры; численного радиационного benchmark не содержит",
+    "validation_scope": "контроль реалистичности кремниевой нижней ячейки и технологических допущений, не транспортная валидация"
   },
   "lang_2020": {
     "doi": "10.1016/j.joule.2020.03.006",
     "url": "https://www.repository.cam.ac.uk/items/3494a081-09c8-4bab-b1ca-9b8dc96151b2",
-    "status": "внесена контрольная точка 2e12 p/cm2 → около 1% PCE; для кривой нужны оцифрованные точки Figure 1E/S3",
+    "status": "основной текст даёт approximate контрольную точку Φ≈1e11 p/cm2 → около 1% PCE и около 2% JSC; для численной кривой с интервалами нужны оцифрованные точки Figure 1E или Supplementary PDF",
     "geometry": "LiF/IZO/SnO2/C60/perovskite/PTAA/ITO/(n+)nc-SiOx/(i)a-Si:H/(n)c-Si/(i)a-Si:H/(p)a-Si:H/Al:ZnO/Ag",
     "conditions": "68±1 МэВ; 0, 1.7e11, 2e11, 5e11, 1e12, 2e12 p/cm2",
-    "result": "деградация perovskite/SHJ определяется Si-субъячейкой"
+    "result": "деградация perovskite/SHJ определяется Si-субъячейкой",
+    "local_data": ["data/literature/lang_2020_operando.csv", "data/literature/lang_2020_primary_article_evidence.json"]
   },
   "electron_benchmarks": {
     "miyazawa_2018": "10.1016/j.isci.2018.03.020",

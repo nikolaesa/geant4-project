@@ -1,0 +1,210 @@
+<!doctype html><html lang='ru'><meta charset='utf-8'><title>Отчёт дипломной модели</title><style>body{font:17px/1.55 system-ui;max-width:1400px;margin:32px auto;padding:0 22px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #c7d2db;padding:7px}th{background:#e8f0f7}.note{background:#fff4cc;border-left:5px solid #d69b00;padding:14px}a{color:#075fbd}</style><body><p><a href='/'>← интерфейс</a> · <a href='/parameters'>все параметры</a> · <a href='/validation-results'>валидация</a></p><h1>Моделирование характеристик перовскитов для задач космических миссий</h1><p class='note'>Здесь рассматриваются только заряженные частицы радиационных поясов: протоны и электроны. Энергии образуют параметрическую сетку AE9/AP9; это не конкретная орбита или срок миссии. Температура, Луна, солнечные протонные события (SEP), галактические космические лучи (GCR) и тяжёлые ионы в эту версию не входят.</p><p><b>Как читать столбцы:</b> Edep — полное энерговыделение; Eion — ионизирующая часть энерговыделения; transport NIEL — транспортная неионизирующая энергия; diagnostic NIEL — отдельная диагностическая неионизирующая потеря энергии. В таблице обязательно указаны толщина защитного стекла, число историй Монте‑Карло и статус доказательств. Каждое обозначение ниже связано со словарём, формулой, модулем Geant4 и ограничением.</p><p><b>Допустимый вывод:</b> модель сравнивает физический радиационный отклик и первичные атомные смещения; она не определяет PCE (Power Conversion Efficiency — коэффициент преобразования энергии) и электрическую работоспособность без отдельного электрического эксперимента.</p><h2>Результаты Geant4: однородные поглотители 500 нм</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Перовскит</th>
+      <th>Частица</th>
+      <th>Энергия, МэВ</th>
+      <th>Защитное стекло SiO₂, мкм</th>
+      <th>Событий Монте-Карло</th>
+      <th>Edep, МэВ/частицу</th>
+      <th>Eion, МэВ/частицу</th>
+      <th>transport NIEL, МэВ/частицу</th>
+      <th>diagnostic NIEL, МэВ/частицу</th>
+      <th>Статус доказательств</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>MAPbI3</td>
+      <td>proton</td>
+      <td>0.1</td>
+      <td>150</td>
+      <td>100</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>пилотный транспортный расчёт</td>
+    </tr>
+    <tr>
+      <td>FAPbI3</td>
+      <td>proton</td>
+      <td>1</td>
+      <td>150</td>
+      <td>100</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>пилотный транспортный расчёт</td>
+    </tr>
+    <tr>
+      <td>CsPbI3</td>
+      <td>proton</td>
+      <td>1</td>
+      <td>150</td>
+      <td>100</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>пилотный транспортный расчёт</td>
+    </tr>
+    <tr>
+      <td>MAPbI3</td>
+      <td>electron</td>
+      <td>0.1</td>
+      <td>150</td>
+      <td>100</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>пилотный транспортный расчёт</td>
+    </tr>
+    <tr>
+      <td>TRIPLE_CATION</td>
+      <td>electron</td>
+      <td>1</td>
+      <td>150</td>
+      <td>100</td>
+      <td>0.00032684</td>
+      <td>0.00032684</td>
+      <td>0</td>
+      <td>0</td>
+      <td>пилотный транспортный расчёт</td>
+    </tr>
+    <tr>
+      <td>CsPbI3</td>
+      <td>proton</td>
+      <td>0.1</td>
+      <td>150</td>
+      <td>100</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>пилотный транспортный расчёт</td>
+    </tr>
+    <tr>
+      <td>TRIPLE_CATION</td>
+      <td>proton</td>
+      <td>1</td>
+      <td>150</td>
+      <td>100</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>пилотный транспортный расчёт</td>
+    </tr>
+    <tr>
+      <td>FAPbI3</td>
+      <td>proton</td>
+      <td>0.1</td>
+      <td>150</td>
+      <td>100</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>пилотный транспортный расчёт</td>
+    </tr>
+    <tr>
+      <td>MAPbI3</td>
+      <td>electron</td>
+      <td>1</td>
+      <td>150</td>
+      <td>100</td>
+      <td>0.00023875</td>
+      <td>0.00023875</td>
+      <td>0</td>
+      <td>0</td>
+      <td>пилотный транспортный расчёт</td>
+    </tr>
+    <tr>
+      <td>CsPbI3</td>
+      <td>electron</td>
+      <td>0.1</td>
+      <td>150</td>
+      <td>100</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>пилотный транспортный расчёт</td>
+    </tr>
+    <tr>
+      <td>FAPbI3</td>
+      <td>electron</td>
+      <td>1</td>
+      <td>150</td>
+      <td>100</td>
+      <td>0.00020096</td>
+      <td>0.00020096</td>
+      <td>0</td>
+      <td>0</td>
+      <td>пилотный транспортный расчёт</td>
+    </tr>
+    <tr>
+      <td>MAPbI3</td>
+      <td>proton</td>
+      <td>1</td>
+      <td>150</td>
+      <td>100</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>пилотный транспортный расчёт</td>
+    </tr>
+    <tr>
+      <td>TRIPLE_CATION</td>
+      <td>proton</td>
+      <td>0.1</td>
+      <td>150</td>
+      <td>100</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>пилотный транспортный расчёт</td>
+    </tr>
+    <tr>
+      <td>TRIPLE_CATION</td>
+      <td>electron</td>
+      <td>0.1</td>
+      <td>150</td>
+      <td>100</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>пилотный транспортный расчёт</td>
+    </tr>
+    <tr>
+      <td>FAPbI3</td>
+      <td>electron</td>
+      <td>0.1</td>
+      <td>150</td>
+      <td>100</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>пилотный транспортный расчёт</td>
+    </tr>
+    <tr>
+      <td>CsPbI3</td>
+      <td>electron</td>
+      <td>1</td>
+      <td>150</td>
+      <td>100</td>
+      <td>0.00034842</td>
+      <td>0.00034842</td>
+      <td>0</td>
+      <td>0</td>
+      <td>пилотный транспортный расчёт</td>
+    </tr>
+  </tbody>
+</table><h2>Словарь и происхождение показателей</h2><p><a href='/parameters#edep'>E_dep</a> · <a href='/parameters#eion'>E_ion</a> · <a href='/parameters#tid'>TID</a> · <a href='/parameters#niel_transport'>NIEL transport</a> · <a href='/parameters#niel_diagnostic'>NIEL diagnostic</a> · <a href='/parameters#ddd'>DDD</a> · <a href='/parameters#pka'>PKA</a> · <a href='/parameters#ed'>E_d</a> · <a href='/parameters#dpa'>DPA</a> · <a href='/parameters#pce'>PCE</a></p><p><a href='/parameters'>Открыть полный реестр параметров, формул, модулей Geant4 и ограничений</a>.</p></body></html>

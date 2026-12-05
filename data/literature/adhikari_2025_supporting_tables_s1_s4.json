@@ -1,0 +1,18 @@
+{
+  "doi": "10.1002/solr.202500699",
+  "source_url": "https://onlinelibrary.wiley.com/doi/10.1002/solr.202500699",
+  "local_source": "/home/nikolaesa/Загрузки/solr70197-sup-0001-suppdata-s1.pdf",
+  "figure_or_table": "Supporting Tables S1--S4",
+  "extraction_method": "Точная ручная транскрипция значений PCE и опубликованных ± из таблиц; проверена по текстовому слою PDF 2026-08-01.",
+  "derived_columns": {
+    "pce_remaining_factor": "PCE_after / PCE_before",
+    "remaining_factor_sigma": "R × sqrt((sigma_after/PCE_after)^2 + (sigma_before/PCE_before)^2); независимость групп до/после принята консервативно"
+  },
+  "ddd_definition": "Для Sb2S3: DDD = fluence × published SR-NIEL-7 mass NIEL. S(0.1 MeV)=0.315 and S(0.3 MeV)=0.134 MeV cm2/g from article Eq. (1) discussion. Для Sb2(S,Se)3 DDD не внесена: точное S/Se не раскрыто.",
+  "uncertainty": "Опубликованное ± таблиц сохранено. Число образцов не сообщено в S1--S4, поэтому bootstrap отражает разброс точек, но не является повторным анализом сырых измерений.",
+  "license": "Использованы численные факты с атрибуцией; PDF предоставлен пользователем.",
+  "limitations": [
+    "Серия 300 keV Sb2S3 немонотонна; её нельзя использовать как монотонную DDD→PCE калибровку без специальной модели IEL/annealing.",
+    "Geant4 diagnostic NIEL ещё не согласована с SR-NIEL-7 для Sb2S3; эта таблица не разрешает переносить литературную DDD→PCE к Geant4 DDD."
+  ]
+}

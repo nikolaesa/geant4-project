@@ -12,9 +12,11 @@ ActionInitialization::ActionInitialization(const DetectorConstruction* detector,
 void ActionInitialization::Build() const {
   SetUserAction(new PrimaryGeneratorAction(fConfig));
   SetUserAction(new RunAction(fConfig));
-  auto* eventAction = new EventAction;
+  auto* eventAction = new EventAction(fConfig.layers.size());
   SetUserAction(eventAction);
-  SetUserAction(new SteppingAction(fDetector, fConfig.particle != "electron", eventAction));
+  SetUserAction(new SteppingAction(fDetector,
+                                   fConfig.diagnostic_niel && fConfig.particle != "electron",
+                                   eventAction));
 }
 
 void ActionInitialization::BuildForMaster() const { SetUserAction(new RunAction(fConfig)); }

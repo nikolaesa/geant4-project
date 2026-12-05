@@ -1,0 +1,6 @@
+{
+  "name": "deprecated_orbital_campaign",
+  "status": "deprecated",
+  "reason": "Проект переведён на сравнение отклика на заданную fluence без орбитального прогноза.",
+  "replacement": "config/campaigns/van_allen_benchmark.json"
+}

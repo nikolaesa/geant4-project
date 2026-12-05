@@ -23,7 +23,7 @@ ELECTRON_ENERGIES = [0.04, 0.1, 0.3, 0.5, 1.0, 3.0, 5.0, 10.0]
 
 LITERATURE = [
     {"id": "kirmani_2024", "doi": "10.1038/s41467-024-44876-1", "url": "https://www.nature.com/articles/s41467-024-44876-1", "use": "SRIM/NIEL, 60 кэВ и 1 МэВ, triple-cation"},
-    {"id": "adhikari_2026", "doi": "10.1002/solr.202500699", "url": "https://doi.org/10.1002/solr.202500699", "use": "Sb₂S₃ и Sb₂(S,Se)₃, 100/300 кэВ"},
+    {"id": "adhikari_2025", "doi": "10.1002/solr.202500699", "url": "https://doi.org/10.1002/solr.202500699", "use": "Sb₂S₃ и Sb₂(S,Se)₃, 100/300 кэВ"},
     {"id": "lang_2020", "doi": "10.1016/j.joule.2020.03.006", "url": "https://www.repository.cam.ac.uk/items/3494a081-09c8-4bab-b1ca-9b8dc96151b2", "use": "perovskite/Si-SHJ, 68 МэВ"},
     {"id": "miyazawa_2018", "doi": "10.1016/j.isci.2018.03.020", "url": "https://doi.org/10.1016/j.isci.2018.03.020", "use": "MAPbI₃/P3HT, электроны 1 МэВ"},
     {"id": "huang_2017", "doi": "10.1109/PVSC.2017.8366410", "url": "https://authors.library.caltech.edu/records/vcanw-22p25", "use": "электроны 1 МэВ, 10¹²–10¹⁶ см⁻²"},
@@ -51,7 +51,9 @@ def _rows(page: str) -> list[list[float]]:
 
 def _write_csv(path: Path, header: list[str], values: list[list[float]]) -> None:
     with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.writer(handle)
+        # Fixed LF keeps source-derived CSV checksums stable across Linux/macOS
+        # and avoids a meaningless full-file diff caused by csv's CRLF default.
+        writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(header)
         writer.writerows(values)
 

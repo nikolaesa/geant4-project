@@ -1,0 +1,38 @@
+[
+  {
+    "events": 1000,
+    "events_reaching_absorber": 990,
+    "step_rows": 695127,
+    "coefficient_MeV_cm2_g": 1.2233113062057184,
+    "standard_error": 0.010074539939150732,
+    "coefficient_above_50keV": 0.142647462682332,
+    "standard_error_above_50keV": 0.0009970691967263997,
+    "coefficient_below_50keV": 1.0806638435233864,
+    "fraction_path_below_50keV": 0.7729842168521656,
+    "fraction_path_outside_table": 0.0,
+    "dose_at_1e12_MeV_g": 1223311306205.7183,
+    "energy_keV": 100,
+    "seed": 101,
+    "threshold_eV": 20,
+    "table_min_MeV": 0.0001,
+    "table_max_MeV": 0.4
+  },
+  {
+    "events": 1000,
+    "events_reaching_absorber": 1000,
+    "step_rows": 511728,
+    "coefficient_MeV_cm2_g": 0.16131535189091195,
+    "standard_error": 0.001803920615168374,
+    "coefficient_above_50keV": 0.15967603943662487,
+    "standard_error_above_50keV": 0.0005755506897313309,
+    "coefficient_below_50keV": 0.001639312454287084,
+    "fraction_path_below_50keV": 0.0016870116438729766,
+    "fraction_path_outside_table": 0.0,
+    "dose_at_1e12_MeV_g": 161315351890.91196,
+    "energy_keV": 300,
+    "seed": 101,
+    "threshold_eV": 20,
+    "table_min_MeV": 0.0001,
+    "table_max_MeV": 0.4
+  }
+]

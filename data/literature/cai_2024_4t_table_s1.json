@@ -1,0 +1,10 @@
+{
+  "doi": "10.26599/EMD.2024.9370027",
+  "source_url": "https://www.sciopen.com/article/10.26599/EMD.2024.9370027",
+  "figure_or_table": "Electronic Supplementary Material, Table S1",
+  "extraction_method": "direct transcription from official EMD-2024-0006_ESM.pdf",
+  "units": "V, mA cm-2, percent",
+  "uncertainty": "not reported in Table S1",
+  "license": "CC BY 4.0",
+  "important_scope": "Electrical baseline only; the paper contains no charged-particle irradiation and cannot calibrate radiation degradation."
+}

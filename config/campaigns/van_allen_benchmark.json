@@ -5,6 +5,6 @@
   "proton_energies_MeV": [0.05, 0.06, 0.1, 0.15, 0.3, 1.0, 10.0, 20.0, 68.0, 100.0],
   "electron_energies_MeV": [0.04, 0.1, 0.3, 0.5, 1.0, 3.0, 5.0, 10.0],
   "coverglass_um": [0, 50, 150, 300],
-  "materials": ["MAPbI3", "TRIPLE_CATION", "CsPbI3", "Sb2S3", "Sb2SSe_MID", "Sb2Se3"],
-  "devices": ["triple_cation_kirmani", "antimony_superstrate", "perovskite_si_shj"]
+  "materials": ["MAPbI3", "TRIPLE_CATION", "CsPbI3", "Sb2S3", "Sb2S2.25Se0.75", "Sb2SSe_MID", "Sb2S0.75Se2.25", "Sb2Se3"],
+  "devices": ["triple_cation_kirmani", "antimony_superstrate", "perovskite_si_shj", "cai_perovskite_top_cell", "cai_sb2se3_bottom_cell_film_side", "perovskite_sb2se3_4t_cai"]
 }

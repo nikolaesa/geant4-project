@@ -1,5 +1,5 @@
 {
-  "created": "2026-07-21",
+  "created": "2026-07-31",
   "nist": {
     "url": "https://physics.nist.gov/PhysRefData/Star/Text/PSTAR.html",
     "materials": {
@@ -38,7 +38,7 @@
       "use": "SRIM/NIEL, 60 кэВ и 1 МэВ, triple-cation"
     },
     {
-      "id": "adhikari_2026",
+      "id": "adhikari_2025",
       "doi": "10.1002/solr.202500699",
       "url": "https://doi.org/10.1002/solr.202500699",
       "use": "Sb₂S₃ и Sb₂(S,Se)₃, 100/300 кэВ"
@@ -65,51 +65,51 @@
   "files": [
     {
       "path": "reference/raw/nist_pstar_Si.html",
-      "sha256": "08849861c58917a576a83055a3800a2fb2f9ab82ec8339c59d10e34e2a0bf454"
+      "sha256": "cbd66ec0d3fa60be70de366e74b528abb8ca338840cca5c8bff13cb997fbdb5a"
     },
     {
       "path": "reference/nist/nist_pstar_Si.csv",
-      "sha256": "1b744fc5225765f6f62b3051158f160be89a535fb5be93e3e1dbeafb139e91e8"
+      "sha256": "54858d796de8674a426901a0fe32b9b600328a80e46e645d0be33e753aaa3798"
     },
     {
       "path": "reference/raw/nist_estar_Si.html",
-      "sha256": "95bb742ee5a3e2a159ca913eef7335062419d7985e2a3fc2f56af395c567675e"
+      "sha256": "66907ce3f1854bea732ace544cb3cf5b456c5aaaae0ce916c900410a8d82c8c3"
     },
     {
       "path": "reference/nist/nist_estar_Si.csv",
-      "sha256": "771c940138f044dc771192618c6fc648b0db5c9bcf855cd43f06a841ba87eb69"
+      "sha256": "8fa210fb0b9086320affe786a95f02a40df81578aea1d146ab8b86fb703c0808"
     },
     {
       "path": "reference/raw/nist_pstar_SiO2_NIST.html",
-      "sha256": "2d40f83f7466e944d3147c7879467d63f57e3152b504819ec18cdf79a39e50ec"
+      "sha256": "d6de0368f4489a3cf1f2b6dd08cb0527d28c177155e44d2bc8d2b5cece639e00"
     },
     {
       "path": "reference/nist/nist_pstar_SiO2_NIST.csv",
-      "sha256": "0dd66e66b0539316e0831fff17c9f30c69dff0a28273e7b6183f9e06400f62f6"
+      "sha256": "0e2df8e61f1c88c7b291740aae7e9b1d0cc6b14171955bcae0999059465e4a9d"
     },
     {
       "path": "reference/raw/nist_estar_SiO2_NIST.html",
-      "sha256": "7fd4a763b3e108b5cc8365384b8a23b287c14f7ec27495145814f582533711e8"
+      "sha256": "98671792244d6d42c58c8b55b6043e1346996552fc4c758cf69585e88f8c046c"
     },
     {
       "path": "reference/nist/nist_estar_SiO2_NIST.csv",
-      "sha256": "b0e45d3f98361981a63a957db5cbdf001f7c2d2cbe469564d50947a594a931e4"
+      "sha256": "96bdf419b702307cf9e43524436b6bc04920b526e69f0191d702952ec95cbdcb"
     },
     {
       "path": "reference/raw/nist_pstar_Au.html",
-      "sha256": "b18b9ce216c8f95a197f6cbeb67aa92dc78d3692f6a359a05b25d5a2e6ca3fd6"
+      "sha256": "3e954ae53d5c051dbbffed2358fe9abe44674981de894ae8f4c88523a39825ec"
     },
     {
       "path": "reference/nist/nist_pstar_Au.csv",
-      "sha256": "3963b565dc2d47918077ef9f715cd82888e8e893ef4ddbbe91922b237e0b5d7a"
+      "sha256": "19f888c99837f8d954e972d0c32dae2466c23d2fc03fdf7bb5193f2ebf6485dd"
     },
     {
       "path": "reference/raw/nist_estar_Au.html",
-      "sha256": "664ae38d9b17340c5e917f2035d3648413d401b5fa3c1d4e4e3144ba287ddd77"
+      "sha256": "a9dc28ed2aea07fba3660f9f152ff7395c5628d9a5bd9b28fe7a6b9ea35a6c54"
     },
     {
       "path": "reference/nist/nist_estar_Au.csv",
-      "sha256": "68aa8ac74f335f95ed9f916985bb5eb14a1948185af16bb3eae71d75e0d7ba29"
+      "sha256": "ed5e98de6c614be7cefa1da7da2e6eef40e187265af2966bc4230095d624fc0d"
     }
   ],
   "rule": "Численные значения из статей добавляются только с номером таблицы/рисунка и методом оцифровки."

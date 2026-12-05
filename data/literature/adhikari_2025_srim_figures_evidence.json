@@ -1,0 +1,36 @@
+{
+  "source_doi": "10.1002/solr.202500699",
+  "source_file": "/home/nikolaesa/Загрузки/solr70197-sup-0001-suppdata-s1.pdf",
+  "source_file_kind": "author Supporting Information supplied locally by user",
+  "sha256": "6209482558942f8cf20d91cbd43664fadc350e9aec4e5b760e345b47f245a769",
+  "figures": [
+    {
+      "figure": "S3",
+      "material": "Sb2S3",
+      "particle": "proton",
+      "energies_keV": [100, 300],
+      "content": "SRIM depth-vs-y scatter, ion-range histogram and vacancy/collision-event histogram for a complete device stack",
+      "x_axis": "Target Depth, 0 A to 1.09 μm",
+      "available_numeric_data": false,
+      "reference_role": "secondary visual evidence only",
+      "required_before_acceptance": "source-derived numeric SRIM export or documented manual digitisation with pointwise uncertainty"
+    },
+    {
+      "figure": "S4",
+      "material": "Sb2(S,Se)3",
+      "particle": "proton",
+      "energies_keV": [100, 300],
+      "content": "SRIM depth-vs-y scatter, ion-range histogram and vacancy/collision-event histogram for a complete device stack",
+      "x_axis": "Target Depth, 0 A to 8200 A",
+      "available_numeric_data": false,
+      "reference_role": "secondary visual evidence only; exact S/Se is not reported",
+      "required_before_acceptance": "exact S/Se composition plus source-derived numeric SRIM export or documented manual digitisation"
+    }
+  ],
+  "source": "Adhikari Supporting Information Figures S3/S4",
+  "definition": "SRIM visual profiles; neither SR-NIEL-7 mass NIEL nor Geant4 transport NIEL",
+  "geometry_match": "nominal device stack; individual source layer thicknesses still require confirmation",
+  "statistical_level": "published Monte-Carlo figure; no machine-readable sample/error bars",
+  "validation_status": "secondary evidence retained; not an acceptance dataset",
+  "restriction_ru": "Не оцифровывать график автоматически или вручную без сохранения метода, осей и погрешности. Нельзя вычислять из изображения точный DDD либо вводить коэффициент подгонки Geant4."
+}

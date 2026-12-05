@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "title_ru": "Пороговые энергии смещения для NRT-оценки первичных атомных смещений",
+  "method_note_ru": "Энергия recoil из Geant4 используется как энергия, доступная каскаду. Это консервативное приближение: ионизационные потери recoil-иона не вычтены, поэтому NRT-DPA не является числом стабильных дефектов.",
+  "source": {
+    "doi": "10.1103/PRXEnergy.4.013006",
+    "url": "https://journals.aps.org/prxenergy/abstract/10.1103/PRXEnergy.4.013006",
+    "citation_ru": "Martinez Duque et al., PRX Energy 4, 013006 (2025), AIMD"
+  },
+  "materials": {
+    "MAPbI3": {
+      "phase": "тетрагональный MAPbI3 в AIMD-работе",
+      "elements": {
+        "I": {"Z": 53, "central_eV": 9, "min_eV": 9, "max_eV": 9, "directional_status": "в текущем машиночитаемом наборе импортировано только среднее Table I"},
+        "Pb": {"Z": 82, "central_eV": 8, "min_eV": 8, "max_eV": 8, "directional_status": "в текущем машиночитаемом наборе импортировано только среднее Table I"},
+        "N": {"Z": 7, "central_eV": 11, "min_eV": 11, "max_eV": 11, "directional_status": "в текущем машиночитаемом наборе импортировано только среднее Table I"},
+        "C": {"Z": 6, "central_eV": 11, "min_eV": 11, "max_eV": 11, "directional_status": "в текущем машиночитаемом наборе импортировано только среднее Table I"},
+        "H": {"Z": 1, "central_eV": 11, "min_eV": 11, "max_eV": 11, "directional_status": "в текущем машиночитаемом наборе импортировано только среднее Table I"}
+      }
+    },
+    "FAPbI3": {
+      "phase": "кубический FAPbI3 в AIMD-работе",
+      "elements": {
+        "I": {"Z": 53, "central_eV": 10, "min_eV": 5, "max_eV": 16, "directional_status": "Table II, направления I→I, I→Pb, I→FA"},
+        "Pb": {"Z": 82, "central_eV": 7, "min_eV": 3, "max_eV": 12, "directional_status": "Table II, направления Pb→I, Pb→Pb, Pb→FA"},
+        "N": {"Z": 7, "central_eV": 20, "min_eV": 18, "max_eV": 23, "directional_status": "FA-молекулярный PKA; атомная декомпозиция является приближением"},
+        "C": {"Z": 6, "central_eV": 20, "min_eV": 18, "max_eV": 23, "directional_status": "FA-молекулярный PKA; атомная декомпозиция является приближением"},
+        "H": {"Z": 1, "central_eV": 20, "min_eV": 18, "max_eV": 23, "directional_status": "FA-молекулярный PKA; атомная декомпозиция является приближением"}
+      }
+    },
+    "CsPbI3": {
+      "phase": "орторомбический gamma-CsPbI3 в AIMD-работе",
+      "elements": {
+        "I": {"Z": 53, "central_eV": 17, "min_eV": 17, "max_eV": 17, "directional_status": "в текущем машиночитаемом наборе импортировано только среднее Table I"},
+        "Pb": {"Z": 82, "central_eV": 10, "min_eV": 10, "max_eV": 10, "directional_status": "в текущем машиночитаемом наборе импортировано только среднее Table I"},
+        "Cs": {"Z": 55, "central_eV": 23, "min_eV": 23, "max_eV": 23, "directional_status": "в текущем машиночитаемом наборе импортировано только среднее Table I"}
+      }
+    },
+    "TRIPLE_CATION": {
+      "phase": "смешанный Cs/MA/FA Pb(I/Br)3; прямой AIMD-набор порогов не опубликован в подключённом источнике",
+      "elements": {
+        "I": {"Z": 53, "central_eV": 9, "min_eV": 9, "max_eV": 17, "directional_status": "интервал single-cation MAPbI3–CsPbI3; sensitivity proxy, не точное значение для triple-cation"},
+        "Pb": {"Z": 82, "central_eV": 8, "min_eV": 7, "max_eV": 10, "directional_status": "интервал single-cation AIMD; sensitivity proxy"},
+        "Cs": {"Z": 55, "central_eV": 23, "min_eV": 23, "max_eV": 23, "directional_status": "proxy из CsPbI3"},
+        "C": {"Z": 6, "central_eV": 15.5, "min_eV": 11, "max_eV": 20, "directional_status": "интервал MA/FA proxy"},
+        "N": {"Z": 7, "central_eV": 15.5, "min_eV": 11, "max_eV": 20, "directional_status": "интервал MA/FA proxy"},
+        "H": {"Z": 1, "central_eV": 15.5, "min_eV": 11, "max_eV": 20, "directional_status": "интервал MA/FA proxy"}
+      },
+      "incomplete_elements": ["Br"],
+      "restriction_ru": "Br не имеет подтверждённого порога в подключённом источнике; итог DPA помечается как неполный и не пригоден для численного сравнения с полными DPA других составов."
+    }
+  }
+}

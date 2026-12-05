@@ -1,0 +1,17 @@
+{
+  "name": "representative_van_allen_perovskite_pilot",
+  "study_scope": "perovskite_material",
+  "environment_mode": "van_allen_energy_grid",
+  "purpose_ru": "Пилотная реальная серия для сравнения четырёх 500-нм перовскитов при характерных энергиях захваченных протонов и электронов. Это не модель конкретной орбиты и не приёмочная валидация.",
+  "warning_ru": "Протоны и электроны достаточны для ограниченной задачи о захваченных частицах поясов Ван Аллена. Тяжёлые ионы, солнечные протонные события и галактические космические лучи исключены.",
+  "runs": [
+    {"material": "MAPbI3", "device_id": "material_screening", "particle": "proton", "energies_MeV": [0.1, 1.0]},
+    {"material": "FAPbI3", "device_id": "material_screening", "particle": "proton", "energies_MeV": [0.1, 1.0]},
+    {"material": "CsPbI3", "device_id": "material_screening", "particle": "proton", "energies_MeV": [0.1, 1.0]},
+    {"material": "TRIPLE_CATION", "device_id": "material_screening", "particle": "proton", "energies_MeV": [0.1, 1.0]},
+    {"material": "MAPbI3", "device_id": "material_screening", "particle": "electron", "energies_MeV": [0.1, 1.0]},
+    {"material": "FAPbI3", "device_id": "material_screening", "particle": "electron", "energies_MeV": [0.1, 1.0]},
+    {"material": "CsPbI3", "device_id": "material_screening", "particle": "electron", "energies_MeV": [0.1, 1.0]},
+    {"material": "TRIPLE_CATION", "device_id": "material_screening", "particle": "electron", "energies_MeV": [0.1, 1.0]}
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "source": {
+    "title": "Assessing Proton Radiation Hardness of Antimony Chalcogenide Solar Cells",
+    "authors": "Alisha Adhikari et al.",
+    "doi": "10.1002/solr.202500699",
+    "year": 2025,
+    "local_evidence": "Пользовательский PDF: /home/nikolaesa/Загрузки/Telegram Desktop/Assessing_Proton_Radiation_Hardness_of_Antimony_Ch.pdf",
+    "extraction": "pdftotext, 2026-07-31; первичная статья, не Supporting Information",
+    "supporting_information": {
+      "filename": "solr70197-sup-0001-SuppData-S1.pdf",
+      "publisher_page": "https://doi.org/10.1002/solr.202500699",
+      "access_status": "Получен от пользователя 2026-08-01: /home/nikolaesa/Загрузки/solr70197-sup-0001-suppdata-s1.pdf. Значения PCE до/после и опубликованный разброс из Tables S1--S4 перенесены в adhikari_2025_supporting_tables_s1_s4.csv; параметры Table S5 прочитаны и зафиксированы как вторичная проверка.",
+      "still_missing": "Численные точки SRIM depth/collision profiles Figures S3/S4: в SI они доступны только графически; исходные данные не приложены."
+    }
+  },
+  "directly_checkable_with_this_model": {
+    "beam": {
+      "particle": "proton",
+      "energies_MeV": [0.1, 0.3],
+      "fluences_cm-2": [100000000000.0, 1000000000000.0, 10000000000000.0, 100000000000000.0],
+      "incidence": "со стороны плёнки (film-side), нормальный лабораторный пучок"
+    },
+    "device": {
+      "architecture": "glass/FTO/CdS/Sb2S3 or Sb2(S,Se)3/Spiro-OMeTAD/Au",
+      "CdS_thickness_nm": 50,
+      "Au_thickness_nm": 80,
+      "Sb2S3_thickness_nm": 500,
+      "Sb2(S,Se)3_thickness_nm": 300,
+      "active_area_cm2": 0.08,
+      "unknowns": [
+        "Точная стехиометрия Sb2(S,Se)3 не установлена в основном тексте",
+        "Толщина FTO, стекла и Spiro-OMeTAD не приведена в основном тексте",
+        "Для этих параметров модель обязана хранить assumed-диапазоны и не может объявлять точное воспроизведение"
+      ]
+    },
+    "published_damage_inputs": {
+      "mass_niel_MeV_cm2_g": {
+        "0.1": 0.315,
+        "0.3": 0.134
+      },
+      "definition": "В статье эти NIEL взяты из SR-NIEL-7 (ссылка 46), а не из SRIM/TRIM.",
+      "direct_comparison": "Только primary-only тонкая Sb2S3 контрольная пластина; полный стек и 500-нм поглотитель являются откликом геометрии и не должны сравниваться с табличной входной NIEL напрямую."
+    },
+    "reported_observables": [
+      "JV remaining factors PCE, JSC, VOC и FF (Figure 2)",
+      "EQE до/после облучения (Figure 3)",
+      "remaining factors в зависимости от DDD (Figure 4)",
+      "SRIM/TRIM глубинные collision-профили (Figure 1 и Supporting Figures S3/S4)"
+    ]
+  },
+  "not_validated_without_supporting_information": [
+    "численные SRIM/TRIM depth/collision profiles из S3/S4",
+    "точный S/Se ratio mixed absorber",
+    "PCE 95%-й интервал: Figure 2 показывает boxplots; оцифрованные медианы не являются экспериментальными SD"
+  ],
+  "interpretation_guardrails": [
+    "Факт прохождения протона через 500-нм absorber не означает отсутствие повреждений: DDD и распределение энерговыделения считаются по шагам в слое.",
+    "В основном тексте отмечены возможные annealing/self-healing эффекты при 300 кэВ до 1e13 p/cm2; монотонная DDD→PCE подгонка по всем точкам запрещена.",
+    "Модель должна сопоставлять отдельно транспорт/глубину, SR-NIEL-7 коэффициент и экспериментальные электрические remaining factors."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "name": "sb2s3_sr_niel_pilot_300keV",
+  "materials_file": "/home/nikolaesa/geant4-project/research/sb2s3_niel/materials_snapshot.json",
+  "layers": [
+    {
+      "name": "Au",
+      "material": "Au",
+      "thickness_nm": 80
+    },
+    {
+      "name": "Spiro-OMeTAD",
+      "material": "Spiro_OMeTAD",
+      "thickness_nm": 120
+    },
+    {
+      "name": "absorber",
+      "material": "Sb2S3",
+      "thickness_nm": 500
+    },
+    {
+      "name": "CdS",
+      "material": "CdS",
+      "thickness_nm": 50
+    },
+    {
+      "name": "FTO",
+      "material": "FTO",
+      "thickness_nm": 500
+    }
+  ],
+  "particle": {
+    "name": "proton",
+    "energy_MeV": 0.3,
+    "direction": [
+      0,
+      0,
+      1
+    ]
+  },
+  "events": 1000,
+  "physics_list": "QGSP_BIC_AllHP",
+  "production_cut_nm": 1.0,
+  "max_step_nm": 1.0,
+  "adaptive_step_by_depth_bin": true,
+  "depth_bins": 100,
+  "track_sample_events": 1000,
+  "diagnostic_niel": true,
+  "metadata": {
+    "study": "isolated research pilot; SR-NIEL postprocessing of primary proton tracks",
+    "assumptions": "20 eV for Sb and S, not measured; no glass or SnO2"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "doi": "10.1038/s41467-024-44876-1",
+  "source_zip": "/home/nikolaesa/geant4-project/data/literature/raw/kirmani_2024_source_data.zip",
+  "source_zip_sha256": "acf8ffd1aacc97de20e384136025901626036268179bc4077fca16e7bdad07a3",
+  "imported_utc": "2026-08-01T13:48:38.500401+00:00",
+  "files": [
+    "kirmani_2024_figure1c_source.csv",
+    "kirmani_2024_figure1d_source.csv"
+  ],
+  "restriction_ru": "Значения сохранены с исходными labels и без переопределения единиц. Они применимы к profile-shape/integral comparison только после подтверждения одинаковой геометрии и определения величины."
+}

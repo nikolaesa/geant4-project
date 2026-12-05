@@ -1,0 +1,14 @@
+{
+  "name": "charged_particle_device_response",
+  "purpose_ru": "Финальная матрица отклика одной первичной частицы. Запускается только с --validation-gate после прохождения transport/NIEL benchmark; fluence сворачивается отдельной командой.",
+  "runs": [
+    {"device_id": "triple_cation_kirmani", "particle": "proton", "energies_MeV": [0.05, 0.06, 0.1, 0.15, 0.3, 1.0, 10.0, 20.0, 68.0, 100.0]},
+    {"device_id": "triple_cation_kirmani", "particle": "electron", "energies_MeV": [0.04, 0.1, 0.3, 0.5, 1.0, 3.0, 5.0, 10.0]},
+    {"device_id": "antimony_superstrate", "material": "Sb2S3", "material_layer": "absorber", "particle": "proton", "energies_MeV": [0.05, 0.06, 0.1, 0.15, 0.3, 1.0, 10.0, 20.0, 68.0, 100.0]},
+    {"device_id": "antimony_superstrate", "material": "Sb2S3", "material_layer": "absorber", "particle": "electron", "energies_MeV": [0.04, 0.1, 0.3, 0.5, 1.0, 3.0, 5.0, 10.0]},
+    {"device_id": "antimony_superstrate", "material": "Sb2SSe_MID", "material_layer": "absorber", "particle": "proton", "energies_MeV": [0.05, 0.06, 0.1, 0.15, 0.3, 1.0, 10.0, 20.0, 68.0, 100.0]},
+    {"device_id": "antimony_superstrate", "material": "Sb2SSe_MID", "material_layer": "absorber", "particle": "electron", "energies_MeV": [0.04, 0.1, 0.3, 0.5, 1.0, 3.0, 5.0, 10.0]},
+    {"device_id": "perovskite_si_shj", "particle": "proton", "energies_MeV": [0.05, 0.06, 0.1, 0.15, 0.3, 1.0, 10.0, 20.0, 68.0, 100.0]},
+    {"device_id": "perovskite_si_shj", "particle": "electron", "energies_MeV": [0.04, 0.1, 0.3, 0.5, 1.0, 3.0, 5.0, 10.0]}
+  ]
+}

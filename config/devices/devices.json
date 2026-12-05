@@ -54,6 +54,50 @@
         {"name": "AlZnO", "material": "ZnO", "thickness_nm": 100, "assumed": true, "range_nm": [50, 200]},
         {"name": "Ag", "material": "Ag", "thickness_nm": 100, "assumed": true, "range_nm": [50, 200]}
       ]
+    },
+    "cai_perovskite_top_cell": {
+      "description": "Cai et al. 2024 semitransparent perovskite top cell; radiation incidence from the transparent glass/FTO side",
+      "layers": [
+        {"name": "front_glass", "material": "Glass_Kirmani", "thickness_nm": 1000000, "assumed": true, "range_nm": [500000, 1500000]},
+        {"name": "FTO_top", "material": "FTO", "thickness_nm": 500, "assumed": true, "range_nm": [300, 800]},
+        {"name": "SnO2_top", "material": "SnO2", "thickness_nm": 30, "assumed": true, "range_nm": [10, 50]},
+        {"name": "perovskite_top", "material": "FA0.85MA0.15PbI3", "thickness_nm": 500, "assumed": true, "range_nm": [350, 700]},
+        {"name": "Spiro_top", "material": "Spiro_OMeTAD", "thickness_nm": 200, "assumed": true, "range_nm": [100, 300]},
+        {"name": "MoO3", "material": "MoO3", "thickness_nm": 20, "assumed": true, "range_nm": [10, 30]},
+        {"name": "IZO_400nm", "material": "IZO_Cai_assumed", "thickness_nm": 400}
+      ]
+    },
+    "cai_sb2se3_bottom_cell_film_side": {
+      "description": "Cai et al. 2024 Sb2Se3 bottom subcell; listed in proton-incidence order from the Au film side to preserve a useful low-energy benchmark",
+      "layers": [
+        {"name": "Au_bottom", "material": "Au", "thickness_nm": 60},
+        {"name": "Spiro_bottom", "material": "Spiro_OMeTAD", "thickness_nm": 200, "assumed": true, "range_nm": [100, 300]},
+        {"name": "Sb2Se3_bottom", "material": "Sb2Se3", "thickness_nm": 300},
+        {"name": "CdS_bottom", "material": "CdS", "thickness_nm": 50, "assumed": true, "range_nm": [30, 60]},
+        {"name": "SnO2_bottom", "material": "SnO2", "thickness_nm": 20, "assumed": true, "range_nm": [10, 40]},
+        {"name": "FTO_bottom", "material": "FTO", "thickness_nm": 500, "assumed": true, "range_nm": [300, 800]},
+        {"name": "bottom_glass", "material": "Glass_Kirmani", "thickness_nm": 1000000, "assumed": true, "range_nm": [500000, 1500000]}
+      ]
+    },
+    "perovskite_sb2se3_4t_cai": {
+      "description": "Cai et al. 2024 mechanically stacked four-terminal perovskite/Sb2Se3 tandem; front-side radiation order; unreported layer values explicitly assumed",
+      "layers": [
+        {"name": "front_glass", "material": "Glass_Kirmani", "thickness_nm": 1000000, "assumed": true, "range_nm": [500000, 1500000]},
+        {"name": "FTO_top", "material": "FTO", "thickness_nm": 500, "assumed": true, "range_nm": [300, 800]},
+        {"name": "SnO2_top", "material": "SnO2", "thickness_nm": 30, "assumed": true, "range_nm": [10, 50]},
+        {"name": "perovskite_top", "material": "FA0.85MA0.15PbI3", "thickness_nm": 500, "assumed": true, "range_nm": [350, 700]},
+        {"name": "Spiro_top", "material": "Spiro_OMeTAD", "thickness_nm": 200, "assumed": true, "range_nm": [100, 300]},
+        {"name": "MoO3", "material": "MoO3", "thickness_nm": 20, "assumed": true, "range_nm": [10, 30]},
+        {"name": "IZO_400nm", "material": "IZO_Cai_assumed", "thickness_nm": 400},
+        {"name": "intercell_gap", "material": "Vacuum", "thickness_nm": 1000, "assumed": true, "range_nm": [100, 100000]},
+        {"name": "bottom_glass", "material": "Glass_Kirmani", "thickness_nm": 1000000, "assumed": true, "range_nm": [500000, 1500000]},
+        {"name": "FTO_bottom", "material": "FTO", "thickness_nm": 500, "assumed": true, "range_nm": [300, 800]},
+        {"name": "SnO2_bottom", "material": "SnO2", "thickness_nm": 20, "assumed": true, "range_nm": [10, 40]},
+        {"name": "CdS_bottom", "material": "CdS", "thickness_nm": 50, "assumed": true, "range_nm": [30, 60]},
+        {"name": "Sb2Se3_bottom", "material": "Sb2Se3", "thickness_nm": 300},
+        {"name": "Spiro_bottom", "material": "Spiro_OMeTAD", "thickness_nm": 200, "assumed": true, "range_nm": [100, 300]},
+        {"name": "Au_bottom", "material": "Au", "thickness_nm": 60}
+      ]
     }
   }
 }

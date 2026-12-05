@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><title>Physics list: выбор и проверка</title>
+<style>body{font:17px/1.55 system-ui;max-width:1080px;margin:32px auto;padding:0 22px;color:#182536}table{border-collapse:collapse;width:100%}th,td{border:1px solid #cbd5df;padding:9px;vertical-align:top}th{background:#e9f1f8}.note{background:#fff4cc;border-left:5px solid #d59a00;padding:14px}code{background:#edf1f5;padding:2px 5px}</style>
+<body><p><a href="/">← Интерфейс</a> · <a href="/parameters">Параметры</a> · <a href="/validation-results">Валидация</a></p>
+<h1>Что такое physics list и зачем нужны несколько вариантов</h1>
+<p>Physics list — это согласованный набор моделей взаимодействия частиц с веществом в Geant4. Он определяет, какие электромагнитные, ядерные и транспортные процессы доступны частице. Это не переключатель «точности» и не способ выбрать красивый результат.</p>
+<p class="note"><b>Правило работы:</b> основной результат считается с <code>QGSP_BIC_AllHP</code>. Остальные варианты запускаются при точно той же геометрии, энергии, числе событий, seed-наборе, production cut и max step. Разброс результатов — <b>модельная неопределённость</b>. Ни один вариант не объявляется верным без внешней проверки NIST/SRIM/экспериментом.</p>
+<table><thead><tr><th>Выбор в интерфейсе</th><th>Что меняется</th><th>Зачем используется</th></tr></thead><tbody>
+<tr><td><code>QGSP_BIC_AllHP</code></td><td>Основная BIC/HP reference-конфигурация; в Geant4 11.4 для неё доступна EM option 4.</td><td>Базовый расчёт протонов и электронов.</td></tr>
+<tr><td><code>QGSP_BIC_AllHP_EM0</code></td><td>Та же BIC/HP основа, но электромагнитная часть переключена на стандартную EM option 0.</td><td>Изолировать чувствительность к выбору EM-моделей; особенно важна для электронов и тонких слоёв.</td></tr>
+<tr><td><code>Shielding_EMZ</code></td><td>Reference list Shielding с EM option 4.</td><td>Независимый контроль транспорта в защитных слоях и вторичных частиц.</td></tr>
+<tr><td><code>FTFP_BERT_EMZ</code></td><td>Альтернативная FTFP/Bertini адронная конфигурация при той же точной EM option 4.</td><td>Проверить влияние выбора адронной каскадной модели, не смешивая его с EM-переключением.</td></tr>
+</tbody></table>
+<h2>Как интерпретировать таблицу</h2>
+<ul><li>Если результаты разных lists совпадают в пределах статистических интервалов, фиксируется низкая чувствительность модели в этой точке.</li><li>Если расходятся, в отчёт включается диапазон, а не выбирается минимальное либо максимальное число.</li><li>Если NIST stopping power/range не проходит критерий, соответствующая метрика не используется в ранжировании материалов.</li><li>Сравнение с SRIM допустимо только для одинаковых состава, плотности, энергии, направления и геометрии.</li></ul>
+<h2>Уже выполненная полная серия</h2>
+<p>Для протона 60 кэВ, полного triple-cation стека Kirmani, шага 1 нм и пяти независимых наборов случайных чисел выполнены четыре серии по 100&nbsp;000 событий. Это измерение <em>чувствительности модели</em>, а не валидация по эксперименту и не проверка сходимости по шагу.</p>
+<ul><li><a href="/physics-list-results/em0">QGSP_BIC_AllHP против QGSP_BIC_AllHP_EM0</a> — влияние электромагнитной части.</li><li><a href="/physics-list-results/shielding">QGSP_BIC_AllHP против Shielding_EMZ</a> — независимый контроль транспорта через защитные слои.</li><li><a href="/physics-list-results/ftfp">QGSP_BIC_AllHP против FTFP_BERT_EMZ</a> — влияние адронной каскадной модели.</li></ul>
+<p>Официальное описание reference lists и суффиксов EMV/EMX/EMY/EMZ/EM0: <a href="https://geant4.web.cern.ch/documentation/dev/plg_html/PhysicsListGuide/physicslistguide.html">Geant4 Physics List Guide</a>.</p>
+</body></html>

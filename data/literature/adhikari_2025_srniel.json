@@ -1,0 +1,12 @@
+{
+  "doi": "10.1002/solr.202500699",
+  "source_url": "https://onlinelibrary.wiley.com/doi/10.1002/solr.202500699",
+  "title": "Assessing Proton Radiation Hardness of Antimony Chalcogenide Solar Cells",
+  "figure_or_table": "Equation (1) discussion, article page 4",
+  "extraction_method": "direct transcription of values printed in article text",
+  "units": "MeV cm2 g-1",
+  "uncertainty": "not reported",
+  "reference_model": "SR-NIEL-7, cited as reference 46 by the authors",
+  "license": "CC BY-NC; factual numerical values transcribed with attribution",
+  "important_scope": "Use to compare mass NIEL only. SRIM figures are a separate range/profile benchmark."
+}

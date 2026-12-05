@@ -1,0 +1,24 @@
+{
+  "doi": "10.1038/s41467-024-44876-1",
+  "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-44876-1/MediaObjects/41467_2024_44876_MOESM1_ESM.pdf",
+  "official_source_data_zip": "data/literature/raw/kirmani_2024_source_data.zip",
+  "official_source_data_import": "data/literature/imported/kirmani_2024/kirmani_2024_source_import_manifest.json",
+  "retrieved_utc": "2026-07-31",
+  "local_retrieval_sha256": "c44694f8bde6d7599860cffc70b1434eb50d18d43fb559a87b36ecc397f1ee1e",
+  "document": "Supporting Information, 25 pages",
+  "extracted_facts": [
+    {
+      "location": "Supplementary Figure 4",
+      "fact": "SRIM defect-density conversion uses a 500-nm device thickness; conditions are normally incident 0.06 and 1.0 MeV protons at 1e13 cm-2."
+    },
+    {
+      "location": "Supplementary Figure 6",
+      "fact": "NIP remaining factors are averages over 4–5 devices and error bars are standard deviations."
+    },
+    {
+      "location": "Main article, Figure 1C/D and text",
+      "fact": "The published SRIM equal-NIEL fluence multiplier is 37.7 for 1.0 MeV relative to 0.06 MeV protons."
+    }
+  ],
+  "use_restriction_ru": "Таблица PCE из dual-dose/self-healing эксперимента не является монотонной одноканальной DDD→PCE калибровкой. Значение 37.7 — эталон SRIM для полного определённого сценария, не свободный fitting parameter Geant4."
+}

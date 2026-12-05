@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "blocked_pending_material_evidence",
+  "name": "belt_screen_electron_1mev_5x3",
+  "description_ru": "Контрольная энергия электронов: TID и энерговыделение; DPA и DDD не ранжируются без электронной модели смещений.",
+  "materials": ["MAPbI3", "FAPbI3", "CsPbI3", "FASnI3", "MAPbBr3"],
+  "particle": "electron",
+  "energies_MeV": [1.0],
+  "seeds": [101, 202, 303],
+  "events_per_seed": 100000,
+  "fluence_cm-2": 1000000000000.0,
+  "absorber_thickness_nm": 500.0,
+  "coverglass_um": 0.0,
+  "physics_list": "QGSP_BIC_AllHP",
+  "production_cut_nm": 1.0,
+  "max_step_nm": 1.0,
+  "depth_bins": 100,
+  "diagnostic_niel": false,
+  "explicit_pka_diagnostic": true
+}

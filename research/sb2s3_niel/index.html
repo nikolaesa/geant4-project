@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sb₂S₃: Geant4 + SR-NIEL</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#14263d;background:#f3f7fb;line-height:1.55}
+    *{box-sizing:border-box} body{margin:0} a{color:#075b9f} .wrap{max-width:1180px;margin:auto;padding:0 24px}
+    .hero{background:radial-gradient(circle at 85% 0%,#235f96,#0b203b 67%);color:white;padding:28px 0 42px}
+    .hero a{color:#bce4ff} .hero h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:.55em 0 .35em}
+    .hero p{max-width:780px;color:#d0e2f2} .eyebrow{text-transform:uppercase;letter-spacing:.13em;font-weight:700;font-size:.83rem;color:#91cbf1}
+    main{padding-top:26px;padding-bottom:70px} .note,.card,.panel{background:white;border:1px solid #d5e1ed;border-radius:12px;padding:20px;box-shadow:0 3px 14px #14385a09}
+    .note{border-left:5px solid #e8ab3d;background:#fffaf0;margin-bottom:22px}.note strong{color:#855100}
+    h2{font-size:1.5rem;margin:0 0 .6em} h3{margin:0 0 .4em;font-size:1.05rem} p{margin:.5em 0 1em}
+    .controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 14px}.controls span{font-weight:700}
+    button{font:inherit;color:#15446d;border:1px solid #adc7dc;background:#fff;border-radius:8px;padding:9px 18px;cursor:pointer}
+    button[aria-pressed=true]{color:white;background:#1a598d;border-color:#1a598d}button:focus-visible,a:focus-visible{outline:3px solid #f4a623;outline-offset:3px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card h3{color:#536b81;font-weight:650}.value{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;line-height:1.2;color:#123b60}.unit{font-size:.92rem;color:#526b80}
+    .panel{margin-top:18px}.panel p:last-child{margin-bottom:0}.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:18px}.grid .panel{margin:0}
+    .chart{width:100%;height:auto;min-height:180px}.chart text{font:14px system-ui;fill:#536b81}.chart rect{fill:#2877b6}.chart line{stroke:#ccd9e5}
+    table{width:100%;border-collapse:collapse;font-size:.96rem}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #dde7ef;vertical-align:top}th{color:#536b81}.scroll{overflow-x:auto}
+    .quiet{color:#526b80;font-size:.95rem} code{background:#e8f0f7;padding:.1em .3em;border-radius:3px}.links{display:flex;flex-wrap:wrap;gap:10px 24px}.error{color:#a73527;font-weight:bold}
+    @media(max-width:800px){.cards,.grid{grid-template-columns:1fr}.wrap{padding:0 16px}.hero{padding-bottom:30px}}
+  </style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <nav><a href="/">Главная</a> · <a href="/validation-results">Проверка модели</a></nav>
+  <p class="eyebrow">Отдельное исследование · протоны · Sb₂S₃</p>
+  <h1>Geant4 + SR-NIEL</h1>
+  <p>Пилотный расчёт энергии смещений с учётом того, как протоны проходят через слои солнечного элемента. Здесь отдельно показаны исходная статья, наш прежний счётчик и новый метод.</p>
+</div></header>
+<main class="wrap">
+  <div class="note"><strong>Исследовательский расчёт, не подтверждение КПД.</strong> Значения зависят от модели, приближённых параметров отдельных слоёв и условного порога смещения 20 эВ для Sb и S. Этот порог не подтверждён для образца авторов. Часть результата при 100 кэВ приходится на энергии ниже 50 кэВ — она показана отдельно.</div>
+  <div class="controls"><span>Начальная энергия:</span><button type="button" data-energy="100" aria-pressed="true">100 кэВ</button><button type="button" data-energy="300" aria-pressed="false">300 кэВ</button></div>
+  <p id="status" role="status" class="quiet">Загружаем результаты…</p>
+  <div class="cards">
+    <article class="card"><h3>Geant4 + SR-NIEL: по слою</h3><div class="value" id="coefficient">—</div><div class="unit">МэВ·см²/г · среднее на падающий протон</div></article>
+    <article class="card"><h3>При 10¹² протонов/см²</h3><div class="value" id="dose">—</div><div class="unit">МэВ/г · модельная доза смещений</div></article>
+    <article class="card"><h3>Вклад при энергии ≥ 50 кэВ</h3><div class="value" id="covered">—</div><div class="unit">МэВ·см²/г · часть результата, не вся доза</div></article>
+  </div>
+  <div class="grid">
+    <section class="panel"><h2>Где возникает расчётный вклад</h2><p class="quiet">Распределение по глубине поглотителя. Каждый столбец — вклад участка толщиной 10 нм в средний коэффициент.</p><svg id="chart" class="chart" viewBox="0 0 650 245" role="img" aria-label="Распределение расчётного вклада по глубине слоя Sb₂S₃"></svg><p class="quiet">Глубина от начала Sb₂S₃, нм. Площадь столбцов условна; сумма числовых вкладов равна коэффициенту в первой карточке. <a id="depthlink" href="/sb2s3-niel/depth_100keV.csv">Скачать данные графика</a>.</p></section>
+    <section class="panel"><h2>Что означает результат</h2><p id="explanation">—</p><p id="coverage" class="quiet">—</p><p class="quiet">График не является картой измеренных дефектов. Считаются только первичные протоны; применимость усреднённого SR-NIEL к тонкой плёнке и учёт отдач требуют проверки.</p></section>
+  </div>
+  <section class="panel"><h2>Почему числа статьи и конструкции различаются</h2>
+    <div class="scroll"><table><thead><tr><th>Величина</th><th>100 кэВ</th><th>300 кэВ</th><th>Что считали</th></tr></thead><tbody>
+      <tr><td>Статья / SR-NIEL</td><td>0,315</td><td>0,134</td><td>Коэффициент материала при заданной энергии.</td></tr>
+      <tr><td>Geant4, тонкий слой</td><td>0,556</td><td>0,244</td><td>Ядерное торможение ICRU49: другое определение, чем у статьи.</td></tr>
+      <tr><td>Geant4 + SR-NIEL, вся конструкция</td><td id="table100">—</td><td id="table300">—</td><td>Новый расчёт по траекториям в слое Sb₂S₃. Это не коэффициент при одной фиксированной энергии.</td></tr>
+    </tbody></table></div><p class="quiet">Все три строки имеют единицы МэВ·см²/г, но это не делает их физически тождественными. Совпадение или различие строк не является прямой валидацией.</p>
+  </section>
+  <section class="panel"><h2>Как считается</h2><p>Geant4 моделирует пролёт протонов через Au / Spiro-OMeTAD / Sb₂S₃ / CdS / FTO. Для каждого участка траектории первичного протона внутри Sb₂S₃ берётся его средняя энергия и по таблице SR-NIEL определяется коэффициент для этой энергии. Вклады суммируются по длине пути и усредняются по всем падающим протонам.</p>
+    <p><code>Коэффициент = Σ S(E участка) × длина участка / (число протонов × толщина Sb₂S₃)</code></p>
+    <p>При облучении 10¹² протонов/см² результат умножается на 10¹². В исходной статье DDD рассчитана по входной энергии через Φ × S(E); это другой способ учёта геометрии.</p>
+    <p class="quiet">Расчёт: 1 000 событий на энергию, начальное число генератора 101, QGSP_BIC_AllHP, максимум шага 1 нм; толщина Sb₂S₃ 500 нм, плотность 4,64 г/см³. Au — 80 нм, Spiro-OMeTAD — 120 нм, CdS — 50 нм, FTO — 500 нм. Для Spiro-OMeTAD и FTO толщины и плотности приняты как допущения. Отдельных слоёв стекла и SnO₂ нет.</p>
+    <p class="quiet">Интерполяция таблицы линейная, вне её диапазона экстраполяции нет; энергия на участке аппроксимируется средним значением до и после шага. Статистическая ошибка не учитывает неопределённость порогов, материалов, толщин и физической модели.</p>
+  </section>
+  <section class="panel"><h2>Источники и данные</h2><div class="links"><a href="https://doi.org/10.1002/solr.202500699">Статья Adhikari и соавторов</a><a href="https://www.sr-niel.org/index.php/sr-niel-long-write-up/niel-and-displacement-stopping-power">Описание SR-NIEL</a><a href="/sb2s3-niel/source.html">Сохранённый вывод SR-NIEL</a><a href="/sb2s3-niel/sr_niel_20ev_table.csv">Таблица SR-NIEL · CSV</a><a href="/sb2s3-niel/results.json">Результаты · JSON</a></div><p class="quiet">Таблица: SR-NIEL v12.0, Sb₂S₃, кулоновский вклад, условные пороги Sb = S = 20 эВ. Статья использовала v10.16, но не указала свои пороги.</p></section>
+</main>
+<script>
+let data=[];
+const $=id=>document.getElementById(id);
+const fmt=(v,n=3)=>Number(v).toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n});
+const percent=v=>fmt(v*100,1)+'%';
+function renderChart(csv){
+  const rows=csv.trim().split(/\r?\n/).slice(1).map(l=>l.split(',').map(Number)).filter(r=>r.length===2&&r.every(Number.isFinite));
+  const svg=$('chart');svg.replaceChildren();if(!rows.length)return;
+  const ns='http://www.w3.org/2000/svg',max=Math.max(...rows.map(r=>r[1]),1e-12);
+  function node(tag,attrs,text){const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));if(text!==undefined)el.textContent=text;svg.appendChild(el)}
+  node('line',{x1:45,y1:195,x2:630,y2:195});node('line',{x1:45,y1:22,x2:45,y2:195});
+  const w=585/rows.length;rows.forEach((r,i)=>{const h=r[1]/max*165;node('rect',{x:45+i*w,y:195-h,width:Math.max(w-1,1),height:h})});
+  node('text',{x:45,y:220},'0');node('text',{x:315,y:220},'250');node('text',{x:598,y:220},'500');node('text',{x:50,y:18},'макс. '+fmt(max,3));
+}
+async function select(energy){
+  document.querySelectorAll('button[data-energy]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.energy)===energy)));
+  const r=data.find(x=>x.energy_keV===energy);if(!r)return;
+  $('coefficient').textContent=fmt(r.coefficient_MeV_cm2_g)+' ± '+fmt(r.standard_error,3);
+  $('dose').textContent=fmt(r.dose_at_1e12_MeV_g/1e12)+' × 10¹²';
+  $('covered').textContent=fmt(r.coefficient_above_50keV);
+  $('explanation').textContent=`Из ${r.events} падающих протонов участки пути в поглотителе записаны у ${r.events_reaching_absorber}. Указанная погрешность — статистическая ошибка среднего по событиям одного пилотного запуска.`;
+  $('coverage').textContent=`Ниже 50 кэВ: ${fmt(r.coefficient_below_50keV)} МэВ·см²/г (${percent(r.coefficient_below_50keV/r.coefficient_MeV_cm2_g)} результата). Доля длины записанных путей вне таблицы SR-NIEL: ${percent(r.fraction_path_outside_table)}.`;
+  $('depthlink').href=`/sb2s3-niel/depth_${energy}keV.csv`;
+  try {const response=await fetch($('depthlink').href);if(!response.ok)throw Error();renderChart(await response.text())}catch(e){$('chart').replaceChildren();$('coverage').textContent+=' График временно недоступен.'}
+}
+async function init(){try{const response=await fetch('/sb2s3-niel/results.json');if(!response.ok)throw Error();data=await response.json();if(data.length!==2)throw Error();
+  $('table100').textContent=fmt(data.find(x=>x.energy_keV===100).coefficient_MeV_cm2_g);$('table300').textContent=fmt(data.find(x=>x.energy_keV===300).coefficient_MeV_cm2_g);
+  $('status').textContent='Пилот · 1 000 протонов на энергию · первичные протоны';await select(100);
+}catch(e){$('status').textContent='Результаты пока недоступны. Проверьте запуск расчёта.';$('status').className='error'}}
+document.querySelectorAll('button[data-energy]').forEach(b=>b.addEventListener('click',()=>select(Number(b.dataset.energy))));init();
+</script>
+</body></html>

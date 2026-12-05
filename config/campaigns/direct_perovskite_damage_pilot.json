@@ -1,0 +1,17 @@
+{
+  "name": "direct_perovskite_damage_pilot",
+  "study_scope": "perovskite_material",
+  "environment_mode": "van_allen_energy_grid",
+  "purpose_ru": "Пилот прямого облучения одинаковых 500-нм перовскитных поглотителей без coverglass. Нужен для сравнения собственного физического отклика состава; не является моделью готовой защищённой панели.",
+  "warning_ru": "Прямое облучение без защитного стекла отделяет влияние перовскита от влияния защиты. Для конфигурации панели использовать отдельную серию с SiO₂ 150 мкм.",
+  "runs": [
+    {"material": "MAPbI3", "device_id": "material_screening", "particle": "proton", "energies_MeV": [0.1]},
+    {"material": "FAPbI3", "device_id": "material_screening", "particle": "proton", "energies_MeV": [0.1]},
+    {"material": "CsPbI3", "device_id": "material_screening", "particle": "proton", "energies_MeV": [0.1]},
+    {"material": "TRIPLE_CATION", "device_id": "material_screening", "particle": "proton", "energies_MeV": [0.1]},
+    {"material": "MAPbI3", "device_id": "material_screening", "particle": "electron", "energies_MeV": [0.1]},
+    {"material": "FAPbI3", "device_id": "material_screening", "particle": "electron", "energies_MeV": [0.1]},
+    {"material": "CsPbI3", "device_id": "material_screening", "particle": "electron", "energies_MeV": [0.1]},
+    {"material": "TRIPLE_CATION", "device_id": "material_screening", "particle": "electron", "energies_MeV": [0.1]}
+  ]
+}

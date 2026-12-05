@@ -1,0 +1,67 @@
+<!doctype html><html lang='ru'><meta charset='utf-8'><title>Чувствительность к physics list</title>
+<style>body{font:17px/1.55 system-ui;max-width:1150px;margin:32px auto;padding:0 22px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #c6d1da;padding:8px;vertical-align:top}th{background:#e9f0f6}.note{background:#fff4cc;border-left:5px solid #d49b00;padding:14px}</style>
+<h1>Чувствительность расчёта к набору физических моделей</h1>
+<p class='note'>Сравниваются серии <code>QGSP_BIC_AllHP</code> и <code>FTFP_BERT_EMZ</code> при совпадающих условиях и фиксированном шаге 1 нм. Каждая строка имеет полную статистику: 100&nbsp;000 событий × 5 независимых seed. Это <b>не</b> сравнение с экспериментом, не критерий пригодности и не проверка сходимости шага: physics list — вариант модели. Экспериментальные NIST/SRIM gates и отдельная серия шагов остаются обязательными.</p>
+<p><b>Как читать числа:</b> «Разница …, доля» равна |контроль − основной| / |основной|; например, 0,0025 означает 0,25 %. <a href='/parameters#edep'>Edep</a> — полное энерговыделение. <a href='/parameters#niel_transport'>transport NIEL</a> — неионизирующая энергия, подсчитанная на шагах Geant4. <a href='/parameters#niel_diagnostic'>diagnostic NIEL</a> — независимый диагностический расчёт <code>G4NIELCalculator</code>. Эти NIEL не объявляются эквивалентом SRIM.</p>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Слой</th>
+      <th>Разница полного энерговыделения Edep, доля</th>
+      <th>Разница диагностической NIEL, доля</th>
+      <th>Разница transport NIEL, доля</th>
+      <th>Статистика QGSP_BIC_AllHP</th>
+      <th>Статистика FTFP_BERT_EMZ</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Au</td>
+      <td>0.00028603</td>
+      <td>0.00079138</td>
+      <td>0.00079138</td>
+      <td>приёмочный</td>
+      <td>приёмочный</td>
+    </tr>
+    <tr>
+      <td>ITO</td>
+      <td>— (в этот слой энергия не попала)</td>
+      <td>— (в этот слой энергия не попала)</td>
+      <td>— (в этот слой энергия не попала)</td>
+      <td>приёмочный</td>
+      <td>приёмочный</td>
+    </tr>
+    <tr>
+      <td>SnO2</td>
+      <td>— (в этот слой энергия не попала)</td>
+      <td>— (в этот слой энергия не попала)</td>
+      <td>— (в этот слой энергия не попала)</td>
+      <td>приёмочный</td>
+      <td>приёмочный</td>
+    </tr>
+    <tr>
+      <td>Spiro-OMeTAD</td>
+      <td>0.00081037</td>
+      <td>0.0031459</td>
+      <td>0.0031354</td>
+      <td>приёмочный</td>
+      <td>приёмочный</td>
+    </tr>
+    <tr>
+      <td>glass</td>
+      <td>— (в этот слой энергия не попала)</td>
+      <td>— (в этот слой энергия не попала)</td>
+      <td>— (в этот слой энергия не попала)</td>
+      <td>приёмочный</td>
+      <td>приёмочный</td>
+    </tr>
+    <tr>
+      <td>perovskite</td>
+      <td>0.0023966</td>
+      <td>0.0025927</td>
+      <td>0.0025822</td>
+      <td>приёмочный</td>
+      <td>приёмочный</td>
+    </tr>
+  </tbody>
+</table><p>Входы: <code>results/physics-list-full-60kev/convergence.csv</code>; <code>results/physics-list-full-60kev/convergence.csv</code>. Полные строки и все seeds сохранены в CSV рядом с этим HTML.</p></html>

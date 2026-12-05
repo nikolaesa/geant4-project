@@ -1,0 +1,9 @@
+{
+  "title": "Assessing Proton Radiation Hardness of Antimony Chalcogenide Solar Cells",
+  "doi": "10.1002/solr.202500699",
+  "source": "Article page 4, Equation 1 and text immediately below it; values as published",
+  "target": "Sb2S3",
+  "proton_niel_MeV_cm2_g": {"100": 0.315, "300": 0.134},
+  "fluence_cm2": [1e11, 1e12, 1e13, 1e14],
+  "note": "Article references SR-NIEL for these published coefficients. No SR-NIEL values are inputs to the Geant4 calculation; these two values are used only for the requested comparison."
+}

@@ -1,0 +1,4 @@
+material,particle,energy_MeV,threshold_eV,niel_MeV_cm2_g,source,notes
+Si,proton,1,21,0.0638,ECSS-E-HB-10-12A table 9 Summers,Published NIEL; not identical to Geant4 nonionizing deposit
+Si,proton,10,21,0.00789,ECSS-E-HB-10-12A table 9 Summers,Published NIEL; not identical to Geant4 nonionizing deposit
+Si,proton,10,,0.00962,ECSS-E-HB-10-12A table 9 Akkerman,Alternative published calculation; threshold not specified in table

@@ -1,0 +1,344 @@
+{
+  "materials": {
+    "MAPbI3": {
+      "density_g_cm3": 4.16,
+      "perovskite_active": true,
+      "atoms": {
+        "C": 1,
+        "H": 6,
+        "N": 1,
+        "Pb": 1,
+        "I": 3
+      },
+      "source": "literature baseline; verify crystal phase and density for selected device"
+    },
+    "FAPbI3": {
+      "density_g_cm3": 4.1,
+      "perovskite_active": true,
+      "density_assumed": true,
+      "density_range_g_cm3": [
+        3.9,
+        4.3
+      ],
+      "atoms": {
+        "C": 1,
+        "H": 5,
+        "N": 2,
+        "Pb": 1,
+        "I": 3
+      },
+      "source": "FAPbI3 (HC(NH2)2PbI3) literature baseline; phase-dependent thin-film density, sensitivity range retained"
+    },
+    "TRIPLE_CATION": {
+      "density_g_cm3": 4.3,
+      "perovskite_active": true,
+      "atoms": {
+        "Cs": 0.05,
+        "C": 0.95,
+        "H": 4.9115,
+        "N": 1.7385,
+        "Pb": 1.0,
+        "I": 2.49,
+        "Br": 0.51
+      },
+      "source": "Kirmani et al. 2024, Cs0.05(MA0.17FA0.83)0.95Pb(I0.83Br0.17)3; MA=CH6N, FA=CH5N2"
+    },
+    "CsPbI3": {
+      "density_g_cm3": 4.83,
+      "perovskite_active": true,
+      "atoms": {
+        "Cs": 1,
+        "Pb": 1,
+        "I": 3
+      },
+      "source": "black-phase CsPbI3 literature value; sensitivity required"
+    },
+    "CsPbI3_gamma": {
+      "density_g_cm3": 5.044,
+      "perovskite_active": true,
+      "density_assumed": true,
+      "atoms": {
+        "Cs": 1,
+        "Pb": 1,
+        "I": 3
+      },
+      "phase": "gamma, bulk single crystal",
+      "source": "Calculated crystallographic density of gamma-CsPbI3 single crystal, Table 1: https://oar.princeton.edu/bitstream/88435/pr1sb3wz80/1/Kinetically%20Stable%20Single%20Crystals%20of%20Perovskite-Phase%20CsPbI3.pdf ; applied as homogeneous-film model, not a measurement of this film."
+    },
+    "CsPbBr3": {
+      "density_g_cm3": 4.935,
+      "perovskite_active": true,
+      "density_assumed": true,
+      "atoms": {
+        "Cs": 1,
+        "Pb": 1,
+        "Br": 3
+      },
+      "source": "Calculated nanocrystal density from cell mass and volume: https://pmc.ncbi.nlm.nih.gov/articles/PMC8746976/ ; applied as homogeneous-film model, not a measurement of this film."
+    },
+    "FASnI3": {
+      "density_g_cm3": 3.566,
+      "perovskite_active": true,
+      "density_assumed": true,
+      "density_range_status": "unknown for the modeled thin film; bulk crystal value is a proxy",
+      "atoms": {
+        "C": 1,
+        "H": 5,
+        "N": 2,
+        "Sn": 1,
+        "I": 3
+      },
+      "phase": "orthorhombic Amm2, bulk-crystal reference",
+      "source": "Bulk-crystal density 3.566 g/cm3, see Table 4 in https://doi.org/10.3390/en13010002 (citing Stoumpos et al. 2013); thin-film density is assumed. FA=CH5N2. No material-specific displacement thresholds have been established."
+    },
+    "MAPbBr3": {
+      "density_g_cm3": 3.665,
+      "perovskite_active": true,
+      "density_assumed": true,
+      "density_range_status": "unknown for the modeled thin film; bulk crystal value is a proxy",
+      "atoms": {
+        "C": 1,
+        "H": 6,
+        "N": 1,
+        "Pb": 1,
+        "Br": 3
+      },
+      "phase": "bulk-crystal density reference",
+      "source": "Undoped MAPbBr3 single crystal, density 3.665 +/- 0.010 g/cm3 (four samples), Table S1, https://doi.org/10.1039/D0TA03648J; thin-film density is assumed. MA=CH6N. No material-specific displacement thresholds have been established."
+    },
+    "Sb2S3": {
+      "density_g_cm3": 4.64,
+      "atoms": {
+        "Sb": 2,
+        "S": 3
+      },
+      "source": "Bulk crystalline stibnite reference: https://www.ncbi.nlm.nih.gov/books/NBK524833/; film density unmeasured",
+      "density_assumed": true
+    },
+    "Sb2S2.25Se0.75": {
+      "density_g_cm3": 4.9325,
+      "density_assumed": true,
+      "density_range_g_cm3": [
+        4.64,
+        5.81
+      ],
+      "atoms": {
+        "Sb": 2,
+        "S": 2.25,
+        "Se": 0.75
+      },
+      "source": "Sb2(SxSe1-x)3 sensitivity, x=0.75; density linearly interpolated between Sb2S3 and Sb2Se3"
+    },
+    "Sb2SSe_MID": {
+      "density_g_cm3": 5.225,
+      "density_assumed": true,
+      "density_range_g_cm3": [
+        4.64,
+        5.81
+      ],
+      "atoms": {
+        "Sb": 2,
+        "S": 1.5,
+        "Se": 1.5
+      },
+      "source": "Sb2(SxSe1-x)3 sensitivity, x=0.5; density linearly interpolated; exact experimental S/Se undisclosed"
+    },
+    "Sb2S0.75Se2.25": {
+      "density_g_cm3": 5.5175,
+      "density_assumed": true,
+      "density_range_g_cm3": [
+        4.64,
+        5.81
+      ],
+      "atoms": {
+        "Sb": 2,
+        "S": 0.75,
+        "Se": 2.25
+      },
+      "source": "Sb2(SxSe1-x)3 sensitivity, x=0.25; density linearly interpolated between Sb2S3 and Sb2Se3"
+    },
+    "Sb2Se3": {
+      "density_g_cm3": 5.81,
+      "atoms": {
+        "Sb": 2,
+        "Se": 3
+      },
+      "source": "endpoint of Sb2(SxSe1-x)3 sensitivity"
+    },
+    "FA0.85MA0.15PbI3": {
+      "density_g_cm3": 4.1,
+      "density_assumed": true,
+      "density_range_g_cm3": [
+        3.9,
+        4.3
+      ],
+      "atoms": {
+        "C": 1,
+        "H": 5.15,
+        "N": 1.85,
+        "Pb": 1,
+        "I": 3
+      },
+      "source": "Cai et al. 2024, DOI 10.26599/EMD.2024.9370027; stoichiometry exact, density not reported"
+    },
+    "Si": {
+      "density_g_cm3": 2.33,
+      "atoms": {
+        "Si": 1
+      },
+      "source": "NIST PSTAR/ESTAR reference material"
+    },
+    "SiO2_NIST": {
+      "density_g_cm3": 2.32,
+      "atoms": {
+        "Si": 1,
+        "O": 2
+      },
+      "source": "NIST PSTAR/ESTAR silicon dioxide reference material"
+    },
+    "Glass_Kirmani": {
+      "density_g_cm3": 2.53,
+      "atoms": {
+        "Si": 1,
+        "O": 2
+      },
+      "source": "Kirmani et al. 2024 SRIM benchmark glass approximation"
+    },
+    "Quartz_Tandem": {
+      "density_g_cm3": 1.72,
+      "atoms": {
+        "Si": 1,
+        "O": 2
+      },
+      "source": "Lang et al. 2020 SRIM supplementary information"
+    },
+    "Au": {
+      "density_g_cm3": 19.32,
+      "atoms": {
+        "Au": 1
+      },
+      "source": "NIST PSTAR/ESTAR reference material"
+    },
+    "ITO": {
+      "density_g_cm3": 7.2,
+      "atoms": {
+        "In": 0.9,
+        "Sn": 0.1,
+        "O": 2.0
+      },
+      "source": "Kirmani benchmark approximation"
+    },
+    "IZO_Cai_assumed": {
+      "density_g_cm3": 7.0,
+      "density_assumed": true,
+      "density_range_g_cm3": [
+        6.5,
+        7.2
+      ],
+      "atoms": {
+        "In": 1.8,
+        "Zn": 0.1,
+        "O": 2.8
+      },
+      "source": "Cai et al. 2024 reports IZO but not composition/density; 90 mol% In2O3 + 10 mol% ZnO transport approximation"
+    },
+    "FTO": {
+      "density_g_cm3": 6.95,
+      "atoms": {
+        "Sn": 0.95,
+        "F": 0.05,
+        "O": 2.0
+      },
+      "source": "Approximation from bulk SnO2: https://pubchem.ncbi.nlm.nih.gov/compound/Tin%28IV%29-Oxide; exact film composition unknown",
+      "density_assumed": true
+    },
+    "SnO2": {
+      "density_g_cm3": 6.95,
+      "atoms": {
+        "Sn": 1,
+        "O": 2
+      },
+      "source": "Kirmani benchmark"
+    },
+    "MoO3": {
+      "density_g_cm3": 4.69,
+      "atoms": {
+        "Mo": 1,
+        "O": 3
+      },
+      "source": "bulk MoO3 approximation for Cai et al. 2024 buffer layer; thin-film density sensitivity required"
+    },
+    "CdS": {
+      "density_g_cm3": 4.82,
+      "atoms": {
+        "Cd": 1,
+        "S": 1
+      },
+      "source": "thin-film device approximation"
+    },
+    "Spiro_OMeTAD": {
+      "density_g_cm3": 1.02,
+      "atoms": {
+        "C": 81,
+        "H": 68,
+        "N": 4,
+        "O": 8
+      },
+      "source": "Assumed amorphous model density: https://doi.org/10.1039/D3FD00144J; pure composition, additives omitted",
+      "density_assumed": true
+    },
+    "PTAA": {
+      "density_g_cm3": 1.2,
+      "atoms": {
+        "C": 24,
+        "H": 21,
+        "N": 1
+      },
+      "source": "Lang et al. 2020 supplementary; repeat unit approximation"
+    },
+    "C60": {
+      "density_g_cm3": 1.65,
+      "atoms": {
+        "C": 60
+      },
+      "source": "Lang et al. 2020 supplementary"
+    },
+    "LiF": {
+      "density_g_cm3": 2.63,
+      "atoms": {
+        "Li": 1,
+        "F": 1
+      },
+      "source": "Lang et al. 2020 supplementary"
+    },
+    "ZnO": {
+      "density_g_cm3": 5.1,
+      "atoms": {
+        "Zn": 1,
+        "O": 1
+      },
+      "source": "Lang et al. 2020 supplementary; used for Al:ZnO transport approximation"
+    },
+    "Ag": {
+      "density_g_cm3": 10.49,
+      "atoms": {
+        "Ag": 1
+      },
+      "source": "Lang et al. 2020 supplementary"
+    },
+    "Al": {
+      "density_g_cm3": 2.7,
+      "atoms": {
+        "Al": 1
+      },
+      "source": "rear shielding sensitivity"
+    },
+    "Vacuum": {
+      "density_g_cm3": 1e-25,
+      "atoms": {
+        "H": 1
+      },
+      "source": "world material"
+    }
+  }
+}

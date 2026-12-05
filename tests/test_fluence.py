@@ -25,3 +25,8 @@ def test_fluence_conversion_uses_areal_density(tmp_path):
     conversion = 1e10 * 1.602176634e-13 / (1e-4 * 1e-3)
     assert frame.loc[0, "absorbed_dose_total_Gy"] == pytest.approx(conversion)
     assert frame.loc[0, "tid_Gy"] == pytest.approx(0.8 * conversion)
+    assert frame.loc[0, "reference_kind"] == "Geant4 transport"
+    assert frame.loc[0, "pce_status_ru"] == "физический отклик рассчитан, работоспособность не определена"
+    assert frame.loc[0, "source"] == "Geant4 run manifest + layer_summary.csv"
+    assert "GetNonIonizingEnergyDeposit" in frame.loc[0, "definition"]
+    assert frame.loc[0, "geometry_match"] == "геометрия текущего run.json; внешнее совпадение не заявлено"

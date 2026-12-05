@@ -1,0 +1,9 @@
+device,material,particle,energy_MeV,fluence_cm-2,ddd_reference_MeV_g,metric,remaining_factor_median,digitization_uncertainty,source_doi,source_figure,usable_for_bootstrap,notes_ru
+Sb2S3_Adhikari,Sb2S3,proton,0.1,1e11,3.15e10,PCE,0.90,0.02,10.1002/solr.202500699,Figure 2d,false,Медиана boxplot; это не среднее и не экспериментальная SD
+Sb2S3_Adhikari,Sb2S3,proton,0.1,1e12,3.15e11,PCE,0.82,0.02,10.1002/solr.202500699,Figure 2d,false,Медиана boxplot; это не среднее и не экспериментальная SD
+Sb2S3_Adhikari,Sb2S3,proton,0.1,1e13,3.15e12,PCE,0.70,0.02,10.1002/solr.202500699,Figure 2d,false,Медиана boxplot; это не среднее и не экспериментальная SD
+Sb2S3_Adhikari,Sb2S3,proton,0.1,1e14,3.15e13,PCE,0.07,0.02,10.1002/solr.202500699,Figure 2d,false,Медиана boxplot; это не среднее и не экспериментальная SD
+Sb2S3_Adhikari,Sb2S3,proton,0.3,1e11,1.34e10,PCE,0.70,0.02,10.1002/solr.202500699,Figure 2h,false,Медиана boxplot; это не среднее и не экспериментальная SD
+Sb2S3_Adhikari,Sb2S3,proton,0.3,1e12,1.34e11,PCE,0.87,0.02,10.1002/solr.202500699,Figure 2h,false,Медиана boxplot; это не среднее и не экспериментальная SD
+Sb2S3_Adhikari,Sb2S3,proton,0.3,1e13,1.34e12,PCE,0.90,0.02,10.1002/solr.202500699,Figure 2h,false,Медиана boxplot; это не среднее и не экспериментальная SD
+Sb2S3_Adhikari,Sb2S3,proton,0.3,1e14,1.34e13,PCE,0.29,0.02,10.1002/solr.202500699,Figure 2h,false,Медиана boxplot; это не среднее и не экспериментальная SD

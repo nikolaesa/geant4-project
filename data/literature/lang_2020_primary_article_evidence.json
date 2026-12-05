@@ -1,0 +1,30 @@
+{
+  "source_type": "primary article, open full text",
+  "title": "Proton Radiation Hardness of Perovskite Tandem Photovoltaics",
+  "doi": "10.1016/j.joule.2020.03.006",
+  "pmcid": "PMC7238692",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7238692/",
+  "accessed_utc": "2026-08-01T11:24:00Z",
+  "facts_used_by_model": [
+    {
+      "location": "Summary; Results, Perovskite/CIGS and Perovskite/Silicon Tandem Solar Cells",
+      "fact": "Monolithic perovskite/SHJ cells were irradiated with 68 MeV protons and degraded to about 1% of initial efficiency already after an accumulated fluence Φ≈1×10^11 p+/cm²; JSC decreases to about 2%. The authors attribute the degradation chiefly to radiation-induced recombination centres in silicon.",
+      "model_use": "qualitative device-level benchmark only; this single point is not a DDD→PCE calibration"
+    },
+    {
+      "location": "Results, Figure 1 description",
+      "fact": "The perovskite/SHJ tandem uses the triple-cation absorber [Cs0.05(MA0.17FA0.83)0.95]Pb(I0.83Br0.17)3 and quartz encapsulation.",
+      "model_use": "material ID and front-side protective quartz layer; unknown thicknesses remain explicitly assumed"
+    },
+    {
+      "location": "Results, Perovskite/CIGS and Perovskite/Silicon Tandem Solar Cells",
+      "fact": "The combined active-layer thickness of the perovskite/SHJ tandem is reported as 261.5 μm.",
+      "model_use": "sanity check for the 260-μm crystalline-Si layer plus thin functional layers"
+    }
+  ],
+  "prohibitions": [
+    "Do not infer a multi-fluence PCE curve or confidence interval from the one approximate textual remaining-PCE point.",
+    "Do not treat the qualitative attribution to Si as a numerical SRIM/NIEL acceptance threshold.",
+    "Do not present assumed individual thin-layer thicknesses as measured values."
+  ]
+}

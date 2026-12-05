@@ -1,0 +1,9 @@
+{
+  "source_doi": "10.1002/solr.202500699",
+  "source_figure": "Supporting Figure S3a",
+  "digitisation_method": "WebPlotDigitizer: вручную отмечены оси и точки кривой; приложен исходный рисунок",
+  "x_uncertainty_nm": 5.0,
+  "y_relative_uncertainty": 0.05,
+  "geometry_match": "не подтверждено",
+  "definition": "оцифрованный SRIM depth/collision profile"
+}

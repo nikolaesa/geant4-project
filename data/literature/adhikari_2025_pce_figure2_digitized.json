@@ -1,0 +1,10 @@
+{
+  "doi": "10.1002/solr.202500699",
+  "source_url": "https://onlinelibrary.wiley.com/doi/10.1002/solr.202500699",
+  "figure_or_table": "Figure 2d and Figure 2h",
+  "digitisation_method": "manual reading of boxplot median lines from the supplied vector PDF rendered at 180 dpi",
+  "units": "dimensionless remaining factor",
+  "uncertainty": "±0.02 digitisation uncertainty; not experimental standard deviation",
+  "license": "CC BY-NC; derived factual data with attribution",
+  "restriction": "Not usable for bootstrap confidence intervals. Replace with Supporting Tables S1/S2 means and SD or source data when obtained."
+}

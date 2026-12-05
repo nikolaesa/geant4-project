@@ -1,0 +1,3 @@
+material,particle,energy_MeV,niel_MeV_cm2_g,reference_model,source_doi,source_location,notes_ru
+Sb2S3,proton,0.1,0.315,SR-NIEL-7,10.1002/solr.202500699,Equation 1 discussion on article page 4,Опубликованная массовая NIEL; это не SRIM depth-profile и не прямой результат Geant4
+Sb2S3,proton,0.3,0.134,SR-NIEL-7,10.1002/solr.202500699,Equation 1 discussion on article page 4,Опубликованная массовая NIEL; это не SRIM depth-profile и не прямой результат Geant4

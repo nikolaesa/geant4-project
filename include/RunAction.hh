@@ -17,4 +17,7 @@ private:
   int fStepsNtuple = -1;
   int fLayerSummaryNtuple = -1;
   int fDepthProfileNtuple = -1;
+  int fRecoilNtuple = -1;
+  int fSiliconNtuple = -1;
+  int fSiliconDepthNtuple = -1;
 };

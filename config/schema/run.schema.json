@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pvspace Geant4 run configuration",
+  "type": "object",
+  "required": ["name", "materials_file", "particle", "events", "physics_list", "production_cut_nm", "max_step_nm"],
+  "properties": {
+    "schema_version": {"type": "integer", "minimum": 1},
+    "name": {"type": "string", "minLength": 1},
+    "materials_file": {"type": "string", "minLength": 1},
+    "device_file": {"type": "string"},
+    "device_id": {"type": "string"},
+    "layers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "material", "thickness_nm"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "material": {"type": "string", "minLength": 1},
+          "thickness_nm": {"type": "number", "exclusiveMinimum": 0}
+        }
+      }
+    },
+    "particle": {
+      "type": "object",
+      "required": ["name", "energy_MeV"],
+      "properties": {
+        "name": {"enum": ["proton", "electron", "ion"]},
+        "energy_MeV": {"type": "number", "exclusiveMinimum": 0},
+        "Z": {"type": "integer", "minimum": 1, "maximum": 92},
+        "A": {"type": "integer", "minimum": 1},
+        "charge_e": {"type": "integer", "minimum": 0},
+        "excitation_MeV": {"type": "number", "minimum": 0},
+        "direction": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}
+      }
+    },
+    "events": {"type": "integer", "minimum": 1},
+    "track_sample_events": {"type": "integer", "minimum": -1},
+    "physics_list": {"enum": ["QGSP_BIC_AllHP", "QGSP_BIC_AllHP_EM0", "Shielding_EMZ", "FTFP_BERT_EMZ"]},
+    "production_cut_nm": {"type": "number", "exclusiveMinimum": 0},
+    "max_step_nm": {"type": "number", "exclusiveMinimum": 0},
+    "depth_bins": {"type": "integer", "minimum": 1},
+    "diagnostic_niel": {"type": "boolean"},
+    "study_scope": {"enum": ["perovskite_material", "perovskite_device", "perovskite_si_tandem", "silicon_control"]},
+    "environment_mode": {"enum": ["van_allen_energy_grid"]},
+    "angular_distribution": {"enum": ["normal", "cosine_front_hemisphere"]},
+    "damage_model": {"enum": ["transport_only", "nrt_displacement_estimate"]},
+    "silicon_niel_mode": {"enum": ["disabled", "si_proton_hybrid_v1"]},
+    "silicon_hadronic_reference_path": {"type": "string", "minLength": 1},
+    "material_overrides": {"type": "object"},
+    "recoil_recording": {"type": "boolean"},
+    "evidence_status": {"enum": ["pilot", "unreviewed", "validated", "failed", "insufficient_data"]},
+    "reference_kind": {"enum": ["NIST", "SRIM", "SR-NIEL", "experiment", "none"]}
+  },
+  "allOf": [
+    {"if": {"not": {"required": ["layers"]}}, "then": {"required": ["device_file", "device_id"]}},
+    {"if": {"properties": {"particle": {"properties": {"name": {"const": "ion"}}}}}, "then": {"properties": {"particle": {"required": ["Z", "A", "charge_e"]}}}},
+    {"if": {"required": ["silicon_niel_mode"], "properties": {"silicon_niel_mode": {"const": "si_proton_hybrid_v1"}}},
+     "then": {"required": ["study_scope"], "properties": {"particle": {"properties": {"name": {"const": "proton"}, "energy_MeV": {"minimum": 0.05, "maximum": 10}}}, "study_scope": {"const": "silicon_control"}}}}
+  ]
+}

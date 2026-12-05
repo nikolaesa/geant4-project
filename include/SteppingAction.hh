@@ -5,6 +5,7 @@
 class DetectorConstruction;
 class EventAction;
 class G4NIELCalculator;
+class SiliconDamageEstimator;
 class G4Step;
 
 class SteppingAction final : public G4UserSteppingAction {
@@ -17,6 +18,7 @@ public:
 private:
   const DetectorConstruction* fDetector;
   G4NIELCalculator* fNIEL;
+  SiliconDamageEstimator* fSiliconDamage = nullptr;
   bool fDiagnosticNIEL;
   EventAction* fEventAction;
 };

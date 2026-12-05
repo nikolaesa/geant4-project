@@ -1,0 +1,17 @@
+izo_thickness_nm,subcell_or_device,voc_V,jsc_mA_cm2,ff_percent,pce_percent,source_doi,source_location
+200,perovskite_top,0.98,22.36,69.26,15.25,10.26599/EMD.2024.9370027,Supporting Table S1
+200,Sb2Se3_standalone,0.40,30.66,64.43,7.83,10.26599/EMD.2024.9370027,Supporting Table S1
+200,Sb2Se3_filtered,0.37,12.23,65.23,2.94,10.26599/EMD.2024.9370027,Supporting Table S1
+200,4T_tandem,,,,18.19,10.26599/EMD.2024.9370027,Supporting Table S1
+300,perovskite_top,0.97,22.97,68.61,15.35,10.26599/EMD.2024.9370027,Supporting Table S1
+300,Sb2Se3_standalone,0.40,30.66,64.43,7.83,10.26599/EMD.2024.9370027,Supporting Table S1
+300,Sb2Se3_filtered,0.37,11.50,65.27,2.75,10.26599/EMD.2024.9370027,Supporting Table S1
+300,4T_tandem,,,,18.10,10.26599/EMD.2024.9370027,Supporting Table S1
+400,perovskite_top,1.04,22.68,75.54,17.88,10.26599/EMD.2024.9370027,Supporting Table S1
+400,Sb2Se3_standalone,0.40,30.01,64.96,7.85,10.26599/EMD.2024.9370027,Supporting Table S1
+400,Sb2Se3_filtered,0.37,11.12,65.77,2.70,10.26599/EMD.2024.9370027,Supporting Table S1
+400,4T_tandem,,,,20.58,10.26599/EMD.2024.9370027,Supporting Table S1
+500,perovskite_top,1.02,23.62,70.29,17.00,10.26599/EMD.2024.9370027,Supporting Table S1
+500,Sb2Se3_standalone,0.40,30.66,64.43,7.83,10.26599/EMD.2024.9370027,Supporting Table S1
+500,Sb2Se3_filtered,0.36,10.90,65.15,2.57,10.26599/EMD.2024.9370027,Supporting Table S1
+500,4T_tandem,,,,19.57,10.26599/EMD.2024.9370027,Supporting Table S1

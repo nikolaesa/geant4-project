@@ -1,0 +1,120 @@
+<!doctype html><html lang='ru'><meta charset='utf-8'><title>Сравнение перовскитов</title><style>body{font:16px/1.5 system-ui;max-width:1500px;margin:30px auto;padding:0 20px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid #c9d5df;padding:7px;vertical-align:top}th{background:#e7f0f7}.note{background:#fff4cc;border-left:5px solid #d69b00;padding:13px}</style><body><h1>Сравнение физического радиационного отклика четырёх перовскитов</h1><p class='note'>Таблица не создаёт единого рейтинга. Она показывает только NRT-оценку первичных атомных смещений. Электрическая работоспособность и PCE (коэффициент преобразования энергии) этой моделью не определяются. Triple-cation намеренно помечается как неполный, пока нет проверенного E_d для Br.</p><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>run</th>
+      <th>Частица</th>
+      <th>Энергия, МэВ</th>
+      <th>layer_name</th>
+      <th>Перовскит</th>
+      <th>Флюенс, частиц/см²</th>
+      <th>pka_count</th>
+      <th>PKA/первичную частицу</th>
+      <th>DPA минимум</th>
+      <th>DPA центральная</th>
+      <th>DPA максимум</th>
+      <th>areal_atoms_cm-2</th>
+      <th>threshold_source_doi</th>
+      <th>dpa_calculation_mode</th>
+      <th>damage_energy_definition</th>
+      <th>Статус</th>
+      <th>Ограничение</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>mapbi3_damage_smoke</td>
+      <td>proton</td>
+      <td>0.1</td>
+      <td>absorber</td>
+      <td>MAPbI3</td>
+      <td>1e+10</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.5444e-10</td>
+      <td>2.5444e-10</td>
+      <td>2.5444e-10</td>
+      <td>2.4245e+18</td>
+      <td>10.1103/PRXEnergy.4.013006</td>
+      <td>континуальная NRT-оценка из transport NIEL; явный PKA-спектр отсутствует</td>
+      <td>transport NIEL, распределённая по стехиометрии; континуальная NRT-proxy</td>
+      <td>первичные атомные смещения ожидаются</td>
+      <td>В этом physics list nuclear stopping представлен непрерывно; DPA получена из transport NIEL с композиционным распределением энергии, а не из явного спектра PKA.</td>
+    </tr>
+    <tr>
+      <td>mapbi3_damage_smoke</td>
+      <td>proton</td>
+      <td>0.1</td>
+      <td>absorber</td>
+      <td>MAPbI3</td>
+      <td>1e+11</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.5444e-09</td>
+      <td>2.5444e-09</td>
+      <td>2.5444e-09</td>
+      <td>2.4245e+18</td>
+      <td>10.1103/PRXEnergy.4.013006</td>
+      <td>континуальная NRT-оценка из transport NIEL; явный PKA-спектр отсутствует</td>
+      <td>transport NIEL, распределённая по стехиометрии; континуальная NRT-proxy</td>
+      <td>первичные атомные смещения ожидаются</td>
+      <td>В этом physics list nuclear stopping представлен непрерывно; DPA получена из transport NIEL с композиционным распределением энергии, а не из явного спектра PKA.</td>
+    </tr>
+    <tr>
+      <td>mapbi3_damage_smoke</td>
+      <td>proton</td>
+      <td>0.1</td>
+      <td>absorber</td>
+      <td>MAPbI3</td>
+      <td>1e+12</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.5444e-08</td>
+      <td>2.5444e-08</td>
+      <td>2.5444e-08</td>
+      <td>2.4245e+18</td>
+      <td>10.1103/PRXEnergy.4.013006</td>
+      <td>континуальная NRT-оценка из transport NIEL; явный PKA-спектр отсутствует</td>
+      <td>transport NIEL, распределённая по стехиометрии; континуальная NRT-proxy</td>
+      <td>первичные атомные смещения ожидаются</td>
+      <td>В этом physics list nuclear stopping представлен непрерывно; DPA получена из transport NIEL с композиционным распределением энергии, а не из явного спектра PKA.</td>
+    </tr>
+    <tr>
+      <td>mapbi3_damage_smoke</td>
+      <td>proton</td>
+      <td>0.1</td>
+      <td>absorber</td>
+      <td>MAPbI3</td>
+      <td>1e+13</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.5444e-07</td>
+      <td>2.5444e-07</td>
+      <td>2.5444e-07</td>
+      <td>2.4245e+18</td>
+      <td>10.1103/PRXEnergy.4.013006</td>
+      <td>континуальная NRT-оценка из transport NIEL; явный PKA-спектр отсутствует</td>
+      <td>transport NIEL, распределённая по стехиометрии; континуальная NRT-proxy</td>
+      <td>первичные атомные смещения ожидаются</td>
+      <td>В этом physics list nuclear stopping представлен непрерывно; DPA получена из transport NIEL с композиционным распределением энергии, а не из явного спектра PKA.</td>
+    </tr>
+    <tr>
+      <td>mapbi3_damage_smoke</td>
+      <td>proton</td>
+      <td>0.1</td>
+      <td>absorber</td>
+      <td>MAPbI3</td>
+      <td>1e+14</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.5444e-06</td>
+      <td>2.5444e-06</td>
+      <td>2.5444e-06</td>
+      <td>2.4245e+18</td>
+      <td>10.1103/PRXEnergy.4.013006</td>
+      <td>континуальная NRT-оценка из transport NIEL; явный PKA-спектр отсутствует</td>
+      <td>transport NIEL, распределённая по стехиометрии; континуальная NRT-proxy</td>
+      <td>первичные атомные смещения ожидаются</td>
+      <td>В этом physics list nuclear stopping представлен непрерывно; DPA получена из transport NIEL с композиционным распределением энергии, а не из явного спектра PKA.</td>
+    </tr>
+  </tbody>
+</table></body></html>

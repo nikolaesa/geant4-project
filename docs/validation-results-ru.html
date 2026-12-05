@@ -1,0 +1,442 @@
+<!doctype html><html lang='ru'><meta charset='utf-8'><title>Статус валидации Geant4</title>
+<style>body{font:18px/1.5 system-ui;max-width:1100px;margin:36px auto;padding:0 22px;color:#18212b} h1{font-size:2em} .note{background:#fff4cc;border-left:5px solid #d59a00;padding:16px} .ok{background:#eaf7ed} table{border-collapse:collapse;width:100%;margin:1em 0}td,th{border:1px solid #ccd4dc;padding:10px;text-align:left;vertical-align:top}th{background:#eaf0f5}</style>
+<h1>Статус валидации Geant4-модели</h1>
+<p><b>Последняя серия отклика:</b> <a href="/latest-results">шесть материалов, протоны и электроны, по десять повторов</a>. Статистический разброс не является внешней валидацией. Результаты протонной transport NIEL при 10 МэВ требуют проверки модели. Ниже сохранены отдельные проверки NIST и литературные benchmark.</p>
+<p class='note'><b>Главный вывод:</b> транспортный отклик можно интерпретировать только после прохождения численных проверок. Расчёт TID/NIEL сам по себе не доказывает сохранение КПД; для PCE нужна калибровка по эксперименту той же архитектуры.</p>
+<h2>Что проверено сейчас</h2><table border="1" class="dataframe status">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Проверка</th>
+      <th>Статус</th>
+      <th>Что это означает</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Конфигурации материалов и устройств</td>
+      <td>пройдено</td>
+      <td>Составы, плотности, слои и заданные диапазоны проверены автоматически.</td>
+    </tr>
+    <tr>
+      <td>Снимки NIST</td>
+      <td>пройдено</td>
+      <td>Таблицы PSTAR/ESTAR сохранены локально с checksum.</td>
+    </tr>
+    <tr>
+      <td>nist</td>
+      <td>недостаточная статистика</td>
+      <td>data/validation/nist_comparison.csv</td>
+    </tr>
+    <tr>
+      <td>data/validation/srim_comparison.csv</td>
+      <td>нет исходных данных</td>
+      <td>data/validation/srim_comparison.csv</td>
+    </tr>
+    <tr>
+      <td>kirmani</td>
+      <td>расхождение &gt;20%</td>
+      <td>Сравнение допустимо только для суммарной одинаково определённой NIEL полного стека.</td>
+    </tr>
+    <tr>
+      <td>antimony</td>
+      <td>ожидает source-derived данных</td>
+      <td>Шаблон создан; численные результаты не подменяются оценками.</td>
+    </tr>
+    <tr>
+      <td>tandem</td>
+      <td>ожидает source-derived данных</td>
+      <td>Шаблон создан; численные результаты не подменяются оценками.</td>
+    </tr>
+    <tr>
+      <td>electron</td>
+      <td>ожидает source-derived данных</td>
+      <td>Шаблон создан; численные результаты не подменяются оценками.</td>
+    </tr>
+  </tbody>
+</table>
+<h2>NIST PSTAR/ESTAR: численные точки</h2><p>Порог — 5%. В итоговой таблице «пройдено» допустимо только при 100&nbsp;000 событиях и пяти независимых seed. Неполные старые записи остаются в файле для аудита, но не используются как основание для ранжирования.</p><table border="1" class="dataframe status">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Частица</th>
+      <th>Энергия, МэВ</th>
+      <th>Величина</th>
+      <th>NIST</th>
+      <th>Geant4</th>
+      <th>Стандартная ошибка Geant4</th>
+      <th>Отклонение, %</th>
+      <th>События</th>
+      <th>Seeds</th>
+      <th>Численный статус</th>
+      <th>Статистический уровень</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>proton</td>
+      <td>0.1</td>
+      <td>total_stopping_MeV_cm2_g</td>
+      <td>505.3</td>
+      <td>505.091</td>
+      <td>NaN</td>
+      <td>0.0413397</td>
+      <td>1000</td>
+      <td>NaN</td>
+      <td>пройден</td>
+      <td>пилот (&lt;1e5 событий)</td>
+    </tr>
+    <tr>
+      <td>proton</td>
+      <td>0.1</td>
+      <td>projected_range_cm</td>
+      <td>8.4206e-05</td>
+      <td>8.06142e-05</td>
+      <td>NaN</td>
+      <td>4.2655</td>
+      <td>1000</td>
+      <td>NaN</td>
+      <td>пройден</td>
+      <td>пилот (&lt;1e5 событий)</td>
+    </tr>
+    <tr>
+      <td>proton</td>
+      <td>0.15</td>
+      <td>total_stopping_MeV_cm2_g</td>
+      <td>437.9</td>
+      <td>439.561</td>
+      <td>NaN</td>
+      <td>0.379398</td>
+      <td>1000</td>
+      <td>NaN</td>
+      <td>пройден</td>
+      <td>пилот (&lt;1e5 событий)</td>
+    </tr>
+    <tr>
+      <td>proton</td>
+      <td>0.15</td>
+      <td>projected_range_cm</td>
+      <td>0.000128927</td>
+      <td>0.000125706</td>
+      <td>NaN</td>
+      <td>2.49824</td>
+      <td>1000</td>
+      <td>NaN</td>
+      <td>пройден</td>
+      <td>пилот (&lt;1e5 событий)</td>
+    </tr>
+    <tr>
+      <td>proton</td>
+      <td>0.3</td>
+      <td>total_stopping_MeV_cm2_g</td>
+      <td>326.3</td>
+      <td>329.013</td>
+      <td>NaN</td>
+      <td>0.831527</td>
+      <td>1000</td>
+      <td>NaN</td>
+      <td>пройден</td>
+      <td>пилот (&lt;1e5 событий)</td>
+    </tr>
+    <tr>
+      <td>proton</td>
+      <td>0.3</td>
+      <td>projected_range_cm</td>
+      <td>0.000299742</td>
+      <td>0.00029608</td>
+      <td>NaN</td>
+      <td>1.22177</td>
+      <td>1000</td>
+      <td>NaN</td>
+      <td>пройден</td>
+      <td>пилот (&lt;1e5 событий)</td>
+    </tr>
+    <tr>
+      <td>proton</td>
+      <td>1</td>
+      <td>total_stopping_MeV_cm2_g</td>
+      <td>175.4</td>
+      <td>176.908</td>
+      <td>NaN</td>
+      <td>0.859589</td>
+      <td>1000</td>
+      <td>NaN</td>
+      <td>пройден</td>
+      <td>пилот (&lt;1e5 событий)</td>
+    </tr>
+    <tr>
+      <td>proton</td>
+      <td>1</td>
+      <td>projected_range_cm</td>
+      <td>0.00161588</td>
+      <td>0.00161479</td>
+      <td>NaN</td>
+      <td>0.0675526</td>
+      <td>1000</td>
+      <td>NaN</td>
+      <td>пройден</td>
+      <td>пилот (&lt;1e5 событий)</td>
+    </tr>
+    <tr>
+      <td>proton</td>
+      <td>10</td>
+      <td>total_stopping_MeV_cm2_g</td>
+      <td>34.59</td>
+      <td>34.7622</td>
+      <td>NaN</td>
+      <td>0.497833</td>
+      <td>1000</td>
+      <td>NaN</td>
+      <td>пройден</td>
+      <td>пилот (&lt;1e5 событий)</td>
+    </tr>
+    <tr>
+      <td>proton</td>
+      <td>10</td>
+      <td>projected_range_cm</td>
+      <td>0.0711159</td>
+      <td>0.0708434</td>
+      <td>NaN</td>
+      <td>0.383113</td>
+      <td>1000</td>
+      <td>NaN</td>
+      <td>пройден</td>
+      <td>пилот (&lt;1e5 событий)</td>
+    </tr>
+    <tr>
+      <td>proton</td>
+      <td>20</td>
+      <td>total_stopping_MeV_cm2_g</td>
+      <td>20.2</td>
+      <td>20.001</td>
+      <td>NaN</td>
+      <td>0.98502</td>
+      <td>1000</td>
+      <td>NaN</td>
+      <td>пройден</td>
+      <td>пилот (&lt;1e5 событий)</td>
+    </tr>
+    <tr>
+      <td>proton</td>
+      <td>20</td>
+      <td>projected_range_cm</td>
+      <td>0.2397</td>
+      <td>0.239514</td>
+      <td>NaN</td>
+      <td>0.0774253</td>
+      <td>1000</td>
+      <td>NaN</td>
+      <td>пройден</td>
+      <td>пилот (&lt;1e5 событий)</td>
+    </tr>
+    <tr>
+      <td>proton</td>
+      <td>68</td>
+      <td>total_stopping_MeV_cm2_g</td>
+      <td>7.784</td>
+      <td>7.78328</td>
+      <td>NaN</td>
+      <td>0.00929326</td>
+      <td>1000</td>
+      <td>NaN</td>
+      <td>пройден</td>
+      <td>пилот (&lt;1e5 событий)</td>
+    </tr>
+    <tr>
+      <td>proton</td>
+      <td>68</td>
+      <td>projected_range_cm</td>
+      <td>2.10644</td>
+      <td>2.04644</td>
+      <td>NaN</td>
+      <td>2.84825</td>
+      <td>1000</td>
+      <td>NaN</td>
+      <td>пройден</td>
+      <td>пилот (&lt;1e5 событий)</td>
+    </tr>
+    <tr>
+      <td>proton</td>
+      <td>100</td>
+      <td>projected_range_cm</td>
+      <td>4.16567</td>
+      <td>3.98447</td>
+      <td>NaN</td>
+      <td>4.34971</td>
+      <td>1000</td>
+      <td>NaN</td>
+      <td>пройден</td>
+      <td>пилот (&lt;1e5 событий)</td>
+    </tr>
+    <tr>
+      <td>proton</td>
+      <td>0.05</td>
+      <td>total_stopping_MeV_cm2_g</td>
+      <td>548.5</td>
+      <td>547.943</td>
+      <td>0.168343</td>
+      <td>0.101467</td>
+      <td>100000</td>
+      <td>5</td>
+      <td>пройден</td>
+      <td>статистически подтверждено: 5 независимых seeds</td>
+    </tr>
+    <tr>
+      <td>proton</td>
+      <td>0.05</td>
+      <td>projected_range_cm</td>
+      <td>4.54077e-05</td>
+      <td>4.09747e-05</td>
+      <td>6.89347e-09</td>
+      <td>9.76274</td>
+      <td>100000</td>
+      <td>5</td>
+      <td>не пройден</td>
+      <td>статистически подтверждено: 5 независимых seeds</td>
+    </tr>
+    <tr>
+      <td>proton</td>
+      <td>0.06</td>
+      <td>total_stopping_MeV_cm2_g</td>
+      <td>550.4</td>
+      <td>550.238</td>
+      <td>0.18509</td>
+      <td>0.0295066</td>
+      <td>100000</td>
+      <td>5</td>
+      <td>пройден</td>
+      <td>статистически подтверждено: 5 независимых seeds</td>
+    </tr>
+    <tr>
+      <td>proton</td>
+      <td>0.06</td>
+      <td>projected_range_cm</td>
+      <td>5.28755e-05</td>
+      <td>4.83783e-05</td>
+      <td>7.47909e-09</td>
+      <td>8.50532</td>
+      <td>100000</td>
+      <td>5</td>
+      <td>не пройден</td>
+      <td>статистически подтверждено: 5 независимых seeds</td>
+    </tr>
+    <tr>
+      <td>electron</td>
+      <td>1</td>
+      <td>total_stopping_MeV_cm2_g</td>
+      <td>1.531</td>
+      <td>1.5369</td>
+      <td>0.00337415</td>
+      <td>0.38511</td>
+      <td>100000</td>
+      <td>5</td>
+      <td>пройден</td>
+      <td>статистически подтверждено: 5 независимых seeds</td>
+    </tr>
+    <tr>
+      <td>electron</td>
+      <td>1</td>
+      <td>csda_path_length_cm</td>
+      <td>0.231159</td>
+      <td>0.23157</td>
+      <td>5.2256e-05</td>
+      <td>0.178074</td>
+      <td>100000</td>
+      <td>5</td>
+      <td>пройден</td>
+      <td>статистически подтверждено: 5 независимых seeds</td>
+    </tr>
+    <tr>
+      <td>proton</td>
+      <td>100</td>
+      <td>total_stopping_MeV_cm2_g</td>
+      <td>5.838</td>
+      <td>5.90677</td>
+      <td>NaN</td>
+      <td>1.17803</td>
+      <td>1000</td>
+      <td>1</td>
+      <td>пройден</td>
+      <td>пилот (&lt;1e5 событий)</td>
+    </tr>
+    <tr>
+      <td>electron</td>
+      <td>1</td>
+      <td>total_stopping_MeV_cm2_g</td>
+      <td>1.129</td>
+      <td>1.12384</td>
+      <td>0.00306006</td>
+      <td>0.457394</td>
+      <td>100000</td>
+      <td>5</td>
+      <td>пройден</td>
+      <td>статистически подтверждено: 5 независимых seeds</td>
+    </tr>
+    <tr>
+      <td>electron</td>
+      <td>1</td>
+      <td>csda_path_length_cm</td>
+      <td>0.040176</td>
+      <td>0.0391276</td>
+      <td>1.93529e-05</td>
+      <td>2.60937</td>
+      <td>100000</td>
+      <td>5</td>
+      <td>пройден</td>
+      <td>статистически подтверждено: 5 независимых seeds</td>
+    </tr>
+    <tr>
+      <td>proton</td>
+      <td>1</td>
+      <td>total_stopping_MeV_cm2_g</td>
+      <td>189.8</td>
+      <td>197.388</td>
+      <td>0.0462299</td>
+      <td>3.99788</td>
+      <td>100000</td>
+      <td>5</td>
+      <td>пройден</td>
+      <td>статистически подтверждено: 5 независимых seeds</td>
+    </tr>
+    <tr>
+      <td>proton</td>
+      <td>1</td>
+      <td>projected_range_cm</td>
+      <td>0.00147629</td>
+      <td>0.00142462</td>
+      <td>6.86897e-08</td>
+      <td>3.50041</td>
+      <td>100000</td>
+      <td>5</td>
+      <td>пройден</td>
+      <td>статистически подтверждено: 5 независимых seeds</td>
+    </tr>
+    <tr>
+      <td>electron</td>
+      <td>1</td>
+      <td>total_stopping_MeV_cm2_g</td>
+      <td>1.57</td>
+      <td>1.5977</td>
+      <td>0.0030213</td>
+      <td>1.76464</td>
+      <td>100000</td>
+      <td>5</td>
+      <td>пройден</td>
+      <td>статистически подтверждено: 5 независимых seeds</td>
+    </tr>
+    <tr>
+      <td>electron</td>
+      <td>1</td>
+      <td>csda_path_length_cm</td>
+      <td>0.225</td>
+      <td>0.217928</td>
+      <td>5.34968e-05</td>
+      <td>3.14305</td>
+      <td>100000</td>
+      <td>5</td>
+      <td>пройден</td>
+      <td>статистически подтверждено: 5 независимых seeds</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Литературные источники</h2><ul><li><b>kirmani_2024</b>: 10.1038/s41467-024-44876-1 — Официальный Source Data ZIP получен и импортирован в source-derived CSV Figure 1C/1D; выполнено secondary comparison формы 0,06 МэВ. Геометрия/определение NIEL ещё требуют полного acceptance benchmark.</li><li><b>adhikari_2025</b>: 10.1002/solr.202500699 — массовые NIEL 0,315/0,134 МэВ·см²/г внесены из текста; Supporting Tables S1--S4 получены и транскрибированы с опубликованными PCE и разбросом; численные SRIM-профили S3/S4 по-прежнему недоступны (в SI только рисунки)</li><li><b>cai_2024_perovskite_sb2se3_4t</b>: 10.26599/EMD.2024.9370027 — архитектура и электрический baseline из основной статьи и Supporting Information внесены; радиационных данных нет</li><li><b>wright_2023_bottom_cell_review</b>: 10.1039/D3EE00952A — используется для обоснования выбора SHJ/TOPCon/PERC и границ архитектуры; численного радиационного benchmark не содержит</li><li><b>lang_2020</b>: 10.1016/j.joule.2020.03.006 — основной текст даёт approximate контрольную точку Φ≈1e11 p/cm2 → около 1% PCE и около 2% JSC; для численной кривой с интервалами нужны оцифрованные точки Figure 1E или Supplementary PDF</li><li><b>electron_benchmarks</b>: 10.1016/j.isci.2018.03.020 — требуется занести PCE/JV точки с ошибками; перенос на другие архитектуры запрещён</li></ul>
+<h2>Правило классификации</h2><p>«Работает» означает нижнюю границу 95%-го интервала PCE remaining factor не ниже 0,80. Если нет трёх независимых экспериментальных fluence для одной архитектуры, отчёт обязан вывести «физический отклик рассчитан, работоспособность не определена».</p>
+<h2>Ближайшие действия</h2><ol><li>Завершить NIST stopping power/range.</li><li>Сопоставить Kirmani с выгруженными авторами Source Data, без оцифровки графиков.</li><li>Сопоставить глубинные профили Sb из рисунков S3/S4 с явно указанной погрешностью оцифровки; установить точный S/Se либо оставить mixed-слой только как sensitivity.</li><li>Сформировать итоговую таблицу PCE только для доказательно калиброванных точек и только после согласования определения DDD.</li></ol></html>

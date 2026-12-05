@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "material": "Si",
+  "particle": "proton",
+  "displacement_threshold_eV": 21,
+  "calculation": "SR-NIEL total minus Coulomb; values derived from rounded output",
+  "interpolation": "linear in energy and hadronic response; no extrapolation",
+  "status": "reference-model expectation; not measured hadronic interactions or Geant4 hadronic scoring",
+  "generator": "SR-NIEL-7 version 11.1, 12 May 2026; hadronic no scaling",
+  "source_coulomb": "validation/silicon_10mev_20261129/srniel_coulomb_005_10.html",
+  "source_total": "validation/silicon_10mev_20261129/srniel_total_005_10.html",
+  "source_coulomb_sha256": "78a5a3ac7cd9147eb78ab292d48f30f3dfd1541f4faeddb3ace7159727faf3c9",
+  "source_total_sha256": "4beca4683ecfc01add1c42b9a38b41d960a47f5f40b63676df36b664a4392a38",
+  "source_url": "https://www.sr-niel.asi.it/index.php/sr-niel-web-calculators/niel-calculator-for-electrons-protons-and-ions/protons-ions-niel-calculator",
+  "grid": [
+    {
+      "energy_MeV": 0.05,
+      "srniel_total_MeV_cm2_g": 0.83666,
+      "srniel_coulomb_MeV_cm2_g": 0.83666,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.055,
+      "srniel_total_MeV_cm2_g": 0.77663,
+      "srniel_coulomb_MeV_cm2_g": 0.77663,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.06,
+      "srniel_total_MeV_cm2_g": 0.72517,
+      "srniel_coulomb_MeV_cm2_g": 0.72517,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.065,
+      "srniel_total_MeV_cm2_g": 0.68053,
+      "srniel_coulomb_MeV_cm2_g": 0.68053,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.07,
+      "srniel_total_MeV_cm2_g": 0.64141,
+      "srniel_coulomb_MeV_cm2_g": 0.64141,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.075,
+      "srniel_total_MeV_cm2_g": 0.60681,
+      "srniel_coulomb_MeV_cm2_g": 0.60681,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.08,
+      "srniel_total_MeV_cm2_g": 0.57598,
+      "srniel_coulomb_MeV_cm2_g": 0.57598,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.085,
+      "srniel_total_MeV_cm2_g": 0.54832,
+      "srniel_coulomb_MeV_cm2_g": 0.54832,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.09,
+      "srniel_total_MeV_cm2_g": 0.52334,
+      "srniel_coulomb_MeV_cm2_g": 0.52334,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.095,
+      "srniel_total_MeV_cm2_g": 0.50068,
+      "srniel_coulomb_MeV_cm2_g": 0.50068,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.1,
+      "srniel_total_MeV_cm2_g": 0.4798,
+      "srniel_coulomb_MeV_cm2_g": 0.4798,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.15,
+      "srniel_total_MeV_cm2_g": 0.34128,
+      "srniel_coulomb_MeV_cm2_g": 0.34128,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.2,
+      "srniel_total_MeV_cm2_g": 0.268,
+      "srniel_coulomb_MeV_cm2_g": 0.268,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.25,
+      "srniel_total_MeV_cm2_g": 0.22218,
+      "srniel_coulomb_MeV_cm2_g": 0.22218,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.3,
+      "srniel_total_MeV_cm2_g": 0.19036,
+      "srniel_coulomb_MeV_cm2_g": 0.19036,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.35,
+      "srniel_total_MeV_cm2_g": 0.16573,
+      "srniel_coulomb_MeV_cm2_g": 0.16573,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.4,
+      "srniel_total_MeV_cm2_g": 0.14692,
+      "srniel_coulomb_MeV_cm2_g": 0.14692,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.45,
+      "srniel_total_MeV_cm2_g": 0.13205,
+      "srniel_coulomb_MeV_cm2_g": 0.13205,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.5,
+      "srniel_total_MeV_cm2_g": 0.11999,
+      "srniel_coulomb_MeV_cm2_g": 0.11999,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.55,
+      "srniel_total_MeV_cm2_g": 0.11,
+      "srniel_coulomb_MeV_cm2_g": 0.11,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.6,
+      "srniel_total_MeV_cm2_g": 0.10159,
+      "srniel_coulomb_MeV_cm2_g": 0.10159,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.65,
+      "srniel_total_MeV_cm2_g": 0.09441,
+      "srniel_coulomb_MeV_cm2_g": 0.09441,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.7,
+      "srniel_total_MeV_cm2_g": 0.0882,
+      "srniel_coulomb_MeV_cm2_g": 0.0882,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.75,
+      "srniel_total_MeV_cm2_g": 0.082775,
+      "srniel_coulomb_MeV_cm2_g": 0.082775,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.8,
+      "srniel_total_MeV_cm2_g": 0.077994,
+      "srniel_coulomb_MeV_cm2_g": 0.077994,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.85,
+      "srniel_total_MeV_cm2_g": 0.073748,
+      "srniel_coulomb_MeV_cm2_g": 0.073748,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.9,
+      "srniel_total_MeV_cm2_g": 0.069951,
+      "srniel_coulomb_MeV_cm2_g": 0.069951,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.95,
+      "srniel_total_MeV_cm2_g": 0.066533,
+      "srniel_coulomb_MeV_cm2_g": 0.066533,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 0.99,
+      "srniel_total_MeV_cm2_g": 0.064036,
+      "srniel_coulomb_MeV_cm2_g": 0.064036,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 1.0,
+      "srniel_total_MeV_cm2_g": 0.063442,
+      "srniel_coulomb_MeV_cm2_g": 0.063442,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 1.01,
+      "srniel_total_MeV_cm2_g": 0.062858,
+      "srniel_coulomb_MeV_cm2_g": 0.062858,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 1.5,
+      "srniel_total_MeV_cm2_g": 0.043453,
+      "srniel_coulomb_MeV_cm2_g": 0.043453,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 2.0,
+      "srniel_total_MeV_cm2_g": 0.033142,
+      "srniel_coulomb_MeV_cm2_g": 0.033142,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 2.5,
+      "srniel_total_MeV_cm2_g": 0.026827,
+      "srniel_coulomb_MeV_cm2_g": 0.026827,
+      "hadronic_difference_MeV_cm2_g": 0.0
+    },
+    {
+      "energy_MeV": 3.0,
+      "srniel_total_MeV_cm2_g": 0.022565,
+      "srniel_coulomb_MeV_cm2_g": 0.022555,
+      "hadronic_difference_MeV_cm2_g": 1e-05
+    },
+    {
+      "energy_MeV": 3.5,
+      "srniel_total_MeV_cm2_g": 0.01958,
+      "srniel_coulomb_MeV_cm2_g": 0.019468,
+      "hadronic_difference_MeV_cm2_g": 0.000112
+    },
+    {
+      "energy_MeV": 4.0,
+      "srniel_total_MeV_cm2_g": 0.017491,
+      "srniel_coulomb_MeV_cm2_g": 0.017133,
+      "hadronic_difference_MeV_cm2_g": 0.000358
+    },
+    {
+      "energy_MeV": 4.5,
+      "srniel_total_MeV_cm2_g": 0.015958,
+      "srniel_coulomb_MeV_cm2_g": 0.015303,
+      "hadronic_difference_MeV_cm2_g": 0.000655
+    },
+    {
+      "energy_MeV": 5.0,
+      "srniel_total_MeV_cm2_g": 0.014754,
+      "srniel_coulomb_MeV_cm2_g": 0.01383,
+      "hadronic_difference_MeV_cm2_g": 0.000924
+    },
+    {
+      "energy_MeV": 5.5,
+      "srniel_total_MeV_cm2_g": 0.013767,
+      "srniel_coulomb_MeV_cm2_g": 0.012619,
+      "hadronic_difference_MeV_cm2_g": 0.001148
+    },
+    {
+      "energy_MeV": 6.0,
+      "srniel_total_MeV_cm2_g": 0.012939,
+      "srniel_coulomb_MeV_cm2_g": 0.011605,
+      "hadronic_difference_MeV_cm2_g": 0.001334
+    },
+    {
+      "energy_MeV": 6.5,
+      "srniel_total_MeV_cm2_g": 0.012239,
+      "srniel_coulomb_MeV_cm2_g": 0.010743,
+      "hadronic_difference_MeV_cm2_g": 0.001496
+    },
+    {
+      "energy_MeV": 7.0,
+      "srniel_total_MeV_cm2_g": 0.011642,
+      "srniel_coulomb_MeV_cm2_g": 0.010002,
+      "hadronic_difference_MeV_cm2_g": 0.00164
+    },
+    {
+      "energy_MeV": 7.5,
+      "srniel_total_MeV_cm2_g": 0.01113,
+      "srniel_coulomb_MeV_cm2_g": 0.0093585,
+      "hadronic_difference_MeV_cm2_g": 0.0017715
+    },
+    {
+      "energy_MeV": 8.0,
+      "srniel_total_MeV_cm2_g": 0.010687,
+      "srniel_coulomb_MeV_cm2_g": 0.0087935,
+      "hadronic_difference_MeV_cm2_g": 0.0018935
+    },
+    {
+      "energy_MeV": 8.5,
+      "srniel_total_MeV_cm2_g": 0.010303,
+      "srniel_coulomb_MeV_cm2_g": 0.0082937,
+      "hadronic_difference_MeV_cm2_g": 0.0020093
+    },
+    {
+      "energy_MeV": 9.0,
+      "srniel_total_MeV_cm2_g": 0.0099662,
+      "srniel_coulomb_MeV_cm2_g": 0.0078485,
+      "hadronic_difference_MeV_cm2_g": 0.0021177
+    },
+    {
+      "energy_MeV": 9.5,
+      "srniel_total_MeV_cm2_g": 0.0096687,
+      "srniel_coulomb_MeV_cm2_g": 0.0074494,
+      "hadronic_difference_MeV_cm2_g": 0.0022193
+    },
+    {
+      "energy_MeV": 10.0,
+      "srniel_total_MeV_cm2_g": 0.0094037,
+      "srniel_coulomb_MeV_cm2_g": 0.0070895,
+      "hadronic_difference_MeV_cm2_g": 0.0023142
+    }
+  ]
+}
